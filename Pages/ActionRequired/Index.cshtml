@@ -1,0 +1,74 @@
+@page "/action-required"
+@using Velex.Helpers
+@using Velex.Models
+@model Velex.Pages.ActionRequired.IndexModel
+
+@inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Antiforgery
+@{
+    var user = SessionHelper.GetUserSession(HttpContext);
+}
+
+@section Styles {
+    <link href="~/vendor/datatables/datatables.min.css" rel="stylesheet" type="text/css" asp-append-version="true">
+    <link href="~/css/action-required.css" rel="stylesheet" type="text/css" asp-append-version="true">
+}
+
+<div class="row gx-0">
+    <div class="col-xl-12 py-3">
+        <h4 class="mb-0">Action Required</h4>
+    </div>
+    <div class="col-xl-12 px-0">
+        <div class="card shadow-sm border-bottom-0">
+            <div class="card-header d-flex justify-content-end border-bottom-0 gap-2 flex-wrap">
+                <div class="form-group">
+                    <div class="input-group w-auto w-md-100 mw-custom-search">
+                        <span class="input-group-text bg-transparent border-end-0">
+                            <i class="bx bx-search text-secondary"></i>
+                        </span>
+                        <input type="text" id="custom-search" class="form-control bg-transparent border-start-0" autocomplete="off" placeholder="Search by activity, equipment or discipline name..." data-bs-toggle="popover" data-bs-placement="top" data-bs-trigger="focus" data-bs-content="You can search the action required by equipment, activity or discipline name !">
+                    </div>
+                    <div class="text-end pe-2">
+                        <small id="search-helper" class="text-danger fst-italic d-none">Please enter at least 3 characters to search !</small>
+                    </div>
+                </div>
+                @if(user!.Role != UserRoles.STAFF && user!.Role != UserRoles.ADMIN){
+                    <button class="btn btn-soft-secondary w-md-80 d-none" id="btnApproved" type="button">
+                        <i class='bx bx-check-square'></i>   Approved All
+                    </button>
+                }
+                <div class="dropdown w-md-20">
+                    <button class="btn btn-soft-secondary" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bx bx-columns"></i>
+                    </button>
+                    <ul class="dropdown-menu shadow border-0 p-2" id="colvis-container">
+                    </ul>
+                </div>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover table-borderless align-middle mb-0 w-100" id="table-action">
+                    <thead class="bg-light">
+                        <tr>
+                            <th>
+                                <input type="checkbox" id="select-all">
+                            </th>
+                            <th>Equipment</th>
+                            <th>Activity</th>
+                            <th>Discipline</th>
+                            <th></th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <input type="hidden" name="__RequestVerificationToken" value="@Antiforgery.GetAndStoreTokens(HttpContext).RequestToken" />
+</div>
+
+
+@section Scripts {
+    <script src="~/vendor/datatables/datatables.min.js" asp-append-version="true"></script>
+    <script src="~/js/pages/action-required.js" asp-append-version="true"></script>
+}

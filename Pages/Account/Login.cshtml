@@ -1,0 +1,154 @@
+@page "/account/login"
+@model Velex.Pages.Account.LoginModel
+
+@{
+    Layout = "~/Pages/Shared/_BaseLayout.cshtml";
+    ViewBag.Title = "Sign In Account";
+    ViewBag.HTMLAttributes = "class=h-100";
+    ViewBag.BodyClass = "h-100";
+}
+@section Styles {
+    <link href="~/css/login.css" rel="stylesheet" type="text/css" asp-append-version="true"  />
+    <link href="~/css/icons.min.css" rel="stylesheet" type="text/css" asp-append-version="true" />
+}
+<div class="login-wrapper">
+
+    <div class="login-bg-mobile"></div>
+
+    <div class="login-column login-left">
+        <div class="login-content">
+
+            <div class="auth-logo mb-4">
+                <a href="/" class="logo-dark">
+                    <img src="~/images/logo/logo-dark.png" height="78" alt="logo dark">
+                </a>
+                <a href="/" class="logo-light">
+                    <img src="~/images/logo/logo-light.png" height="78" alt="logo light">
+                </a>
+            </div>
+
+            <h2 class="fw-bold fs-24">Sign In</h2>
+            <p class="text-muted mt-1 mb-4">Enter your email address and password to access.</p>
+
+            <form id="loginForm" method="post" class="authentication-form mb-4">
+                <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <input type="email" id="email" name="email" class="form-control" placeholder="Enter your email">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Password</label>
+
+                    <div class="position-relative">
+                        <input type="password" id="password" name="password" class="form-control pe-5" placeholder="Enter your password">
+                        <i id="togglePassword" class="ti ti-eye position-absolute top-50 end-0 translate-middle-y me-2 fs-4" style="cursor:pointer;"></i>
+                    </div>
+                </div>
+
+                <button id="btnLogin" class="btn btn-secondary w-100" type="submit">
+                    <span class="btn-text">Sign In</span>
+                    <span class="spinner-border spinner-border-sm d-none" role="status"></span>
+                </button>
+            </form>
+        </div>
+        <div class="login-footer-logo">
+            <img src="~/images/logo/footer-logo.png" alt="Footer Logo" height="50">
+        </div>
+    </div>
+
+    <div class="login-column login-right">
+        <div class="login-image-container">
+            <img src="~/images/right-background.png" alt="Login Image">
+        </div>
+    </div>
+</div>
+
+<script>
+    const emailInput = document.getElementById("email");
+    const passwordInput = document.getElementById("password");
+    const togglePassword = document.getElementById("togglePassword");
+
+    const btnLogin = document.getElementById("btnLogin");
+    const btnText = btnLogin.querySelector(".btn-text");
+    const spinner = btnLogin.querySelector(".spinner-border");
+
+    togglePassword.addEventListener("click", function () {
+        const isPassword = passwordInput.type === "password";
+
+        passwordInput.type = isPassword ? "text" : "password";
+        this.classList.toggle("ti-eye");
+        this.classList.toggle("ti-eye-dotted");
+    });
+
+    btnLogin.disabled = true;
+
+    function validateInputs() {
+        const email = emailInput.value.trim();
+        const pass = passwordInput.value.trim();
+
+        if (email !== "" && pass !== "") {
+            btnLogin.disabled = false;
+        } else {
+            btnLogin.disabled = true;
+        }
+    }
+
+    emailInput.addEventListener("input", validateInputs);
+    passwordInput.addEventListener("input", validateInputs);
+
+    document.getElementById("loginForm").addEventListener("submit", async function (e) {
+        e.preventDefault();
+
+        btnLogin.disabled = true;
+        btnText.classList.add("d-none");
+        spinner.classList.remove("d-none");
+
+        // const formData = new FormData(this);
+        // formData.append("Email", emailInput.value.trim());
+        // formData.append("Password", passwordInput.value.trim());
+        const formData = new FormData(this);
+
+
+
+        try {
+             const response = await fetch('@Url.Page("/Account/Login")', {
+                method: "POST",
+                body: formData
+            });
+
+            const result = await response.json();
+
+            if (result.success) {
+                Swal.fire({
+                    icon: "success",
+                    title: "Login Berhasil",
+                    text: "Mengalihkan ke dashboard...",
+                    timer: 1200,
+                    showConfirmButton: false
+                });
+
+                setTimeout(() => {
+                     window.location.href = '@Url.Content("~/")';
+                }, 1200);
+
+            } else {
+                Swal.fire({
+                    icon: "error",
+                    title: "Login Gagal",
+                    text: result.message || "Email atau password salah."
+                });
+
+                validateInputs();
+            }
+
+        } catch (error) {
+            Swal.fire({
+                icon: "error",
+                title: "Server Error",
+                text: "Terjadi kesalahan pada server."
+            });
+        } finally {
+            btnText.classList.remove("d-none");
+            spinner.classList.add("d-none");
+        }
+    });
+</script>

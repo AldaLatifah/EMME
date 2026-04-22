@@ -1,0 +1,5 @@
+# Node dependencies
+node_modules
+bin/
+obj/
+out_temp/

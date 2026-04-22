@@ -1,0 +1,45 @@
+@page "/equipment-type/create"
+@model Velex.Pages.EquipmentType.CreateModel
+
+<div class="row">
+    <div class="col-xl-12">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="card-title">Create Equipment Type</h4>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    <div class="mb-3">
+                        <label class="form-label">Name</label>
+                        <input asp-for="Item.Name" class="form-control" />
+                        <span asp-validation-for="Item.Name" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Discipline</label>
+                        <select asp-for="Item.DisciplineId" class="form-select" asp-items="Model.DisciplineOptions">
+                            <option value="">-- Select Discipline --</option>
+                        </select>
+                        <span asp-validation-for="Item.DisciplineId" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3 form-check">
+                        <input asp-for="Item.Status" class="form-check-input" />
+                        <label class="form-check-label" for="Item_Status">Active</label>
+                    </div>
+                    <button type="submit" class="btn btn-primary" id="btnSaveEqTypeCreate">Save</button>
+                    <a href="/equipment-type" class="btn btn-outline-secondary">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    (() => {
+        const form = document.querySelector('form[method="post"]');
+        const btn = document.getElementById('btnSaveEqTypeCreate');
+        form?.addEventListener('submit', () => {
+            if (!btn) return;
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>Saving...';
+        });
+    })();
+</script>

@@ -1,0 +1,94 @@
+.skeleton {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+        110deg,
+        #eef1f4 25%,
+        #f7f9fb 37%,
+        #eef1f4 63%
+    );
+    background-size: 400% 100%;
+    animation: skeleton-bg 1.6s ease infinite;
+    border-radius: 6px;
+}
+
+.skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,.6),
+        transparent
+    );
+    transform: translateX(-100%);
+    animation: shimmer 1.6s infinite;
+}
+
+@keyframes shimmer {
+    100% { transform: translateX(100%); }
+}
+
+@keyframes skeleton-bg {
+    100% { background-position: -200% 0; }
+}
+
+.sk-number {
+    width: 90px;
+    height: 28px;
+}
+
+.sk-text {
+    width: 180px;
+    height: 14px;
+}
+
+.sk-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+}
+
+.sk-bar-card {
+    width: 100%;
+}
+
+.sk-title {
+    width: 75%;
+    height: 16px;
+}
+
+.sk-bar-wrapper {
+    display: flex;
+    align-items: flex-end;
+    gap: 22px;
+    height: 240px;
+    padding: 0 10px;
+}
+
+.sk-bar {
+    width: 20px;
+    gap: 20px;
+    height: 70%;
+    border-radius: 10px;
+    background: linear-gradient(
+        180deg,
+        #e8eae9,
+        #e2e2e2
+    );
+}
+
+.sk-bar.short  { height: 45%; }
+.sk-bar.medium { height: 60%; }
+.sk-bar.tall   { height: 85%; }
+
+.sk-bar {
+    animation: barPulse 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes barPulse {
+    from { opacity: .7; }
+    to   { opacity: 1; }
+}
+

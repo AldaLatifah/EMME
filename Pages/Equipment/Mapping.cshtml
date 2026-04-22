@@ -1,0 +1,112 @@
+@page "/equipment/mapping"
+@model Velex.Pages.Equipment.MappingModel
+@inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Antiforgery
+@{
+    ViewBag.ActiveMenu = "mapping";
+    var showDelete = Model.CurrentUser != null &&
+                     (Model.CurrentUser.Role == Velex.Models.UserRoles.SPV || Model.CurrentUser.Role == Velex.Models.UserRoles.SH);
+}
+@section Styles {
+    <link href="~/vendor/datatables/datatables.min.css" rel="stylesheet" type="text/css" asp-append-version="true">
+}
+
+<div  class="row mt-2 gx-0">
+    <div class="col-xl-12 px-0">
+        <div class="card shadow-sm border-bottom-0">
+            <div class="card-header d-flex justify-content-end border-bottom-0 gap-1">
+                <div class="position-relative" style="width: 300px;">
+                    <i class="bx bx-search position-absolute top-50 start-0 translate-middle-y ms-3 text-secondary"></i>
+                    <input type="text" id="custom-search" class="form-control ps-5" placeholder="Search equipment..."
+                        data-bs-toggle="popover" data-bs-placement="top" data-bs-trigger="focus"
+                        data-bs-content="Search by tagno, unit area code, unit area, and equipment type">
+                </div>
+                <button class="btn btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#filterModal">
+                    <i class="bx bx-filter"></i>
+                </button>
+                <div class="dropdown">
+                    <button class="btn btn-outline-secondary" type="button" data-bs-toggle="dropdown"
+                        aria-expanded="false">
+                        <i class="bx bx-columns"></i>
+                    </button>
+                    <ul class="dropdown-menu shadow border-0 p-2" id="colvis-container">
+                    </ul>
+                </div>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-borderless align-middle mb-0 w-100" id="mapping-table">
+                    <thead>
+                        <tr>
+                            <th>Image</th>
+                            <th>Tag No</th>
+                            <th>Unit Area Code</th>
+                            <th>Unit Area</th>
+                            <th>Equipment Type</th>
+                            <th>Total Issues</th>
+                            <th>Progress Mapping</th>
+                            <th>Finalization Date by Manager</th>
+                            @if (showDelete)
+                            {
+                                <th>#</th>
+                            }
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <input type="hidden" name="__RequestVerificationToken"
+        value="@Antiforgery.GetAndStoreTokens(HttpContext).RequestToken" />
+    <input type="hidden" id="can-delete-mapping" value="@(showDelete ? "1" : "0")" />
+</div>
+
+<div class="modal fade" id="filterModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-md">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Filter</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <label for="filterDiscipline" class="form-label">Discipline</label>
+                <select id="filterDiscipline" class="form-select" asp-items="Model.DisciplineOptions" multiple
+                    data-choices data-choices-search-true data-choices-multiple-remove>
+                    <option value="">-- Select Discipline --</option>
+                </select>
+                <div class="mt-3">
+                    <label for="filterProgress" class="form-label">Progress</label>
+                    <select id="filterProgress" class="form-select" data-choices data-choices-search-false>
+                        <option value="">-- Select Progress --</option>
+                        <option value="new">New (No Activity)</option>
+                        <option value="ny">N/Y Check</option>
+                        <option value="in">In Progress</option>
+                        <option value="done">Done 100%</option>
+                    </select>
+                </div>
+                <div class="mt-3">
+                    <label for="filterEquipmentType" class="form-label">Equipment Type</label>
+                    <select id="filterEquipmentType" class="form-select" asp-items="Model.EquipmentTypeOptions" multiple
+                        data-choices data-choices-search-true data-choices-multiple-remove>
+                        <option value="">-- Select Equipment Type --</option>
+                    </select>
+                </div>
+                <div class="mt-3">
+                    <label for="filterUnitArea" class="form-label">Unit Area</label>
+                    <select id="filterUnitArea" class="form-select" asp-items="Model.UnitAreaOptions" multiple
+                        data-choices data-choices-search-true data-choices-multiple-remove>
+                        <option value="">-- Select Unit Area --</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-success" data-bs-dismiss="modal" id="applyFilter">Apply</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/vendor/datatables/datatables.min.js" defer asp-append-version="true"></script>
+    <script src="~/js/pages/mapping.js" defer asp-append-version="true"></script>
+}

@@ -1,0 +1,150 @@
+@using Velex.Helpers
+@{
+     var user = SessionHelper.GetUserSession(Context);
+     int roleId = user?.Role ?? 0;
+}
+<div class="main-nav">
+     <!-- Sidebar Logo -->
+     <div class="logo-box">
+        <a href="@Url.Content("~/")" class="logo-dark">
+               <img src="~/images/logo/logo-sm.png" class="logo-sm" alt="logo sm">
+               <img src="~/images/logo/logo-dark.png" class="logo-lg" alt="logo dark">
+          </a>
+
+        <a href="@Url.Content("~/")" class="logo-light">
+               <img src="~/images/logo/logo-sm.png" class="logo-sm" alt="logo sm">
+               <img src="~/images/logo/logo-light.png" class="logo-lg" alt="logo light">
+          </a>
+     </div>
+
+     <!-- Menu Toggle Button (sm-hover) -->
+     <button type="button" class="button-sm-hover" aria-label="Show Full Sidebar">
+          <iconify-icon icon="solar:hamburger-menu-line-duotone" class="button-sm-hover-icon fs-28"></iconify-icon>
+     </button>
+
+     <div class="scrollbar" data-simplebar>
+          <ul class="navbar-nav" id="navbar-nav">
+
+               <li class="menu-title">General</li>
+
+               @if (roleId == 4 || roleId == 2 || roleId == 3 || roleId == 5)
+               {
+                    <li class="nav-item">
+                     <a class="nav-link" href="@Url.Content("~/")">
+                              <span class="nav-icon">
+                                   <iconify-icon icon="solar:home-linear"></iconify-icon>
+                              </span>
+                              <span class="nav-text"> Dashboard </span>
+                         </a>
+                    </li>
+               }
+
+
+               @if (roleId == 4 || roleId == 2 || roleId == 3 || roleId == 5)
+               {
+                    <li class="nav-item">
+                         <a class="nav-link menu-arrow @(ViewBag.ActiveMenu == "mapping" || ViewBag.ActiveMenu == "monitoring" ? "active" : "")"
+                              href="#sidebarEquipment" data-bs-toggle="collapse" role="button" aria-expanded="false"
+                              aria-controls="sidebarEquipment">
+                              <span class="nav-icon">
+                                   <iconify-icon icon="solar:widget-5-outline"></iconify-icon>
+                              </span>
+                              <span class="nav-text"> Equipment </span>
+                         </a>
+                         <div class="collapse @(ViewBag.ActiveMenu == "mapping" || ViewBag.ActiveMenu == "monitoring" ? "show" : "")" id="sidebarEquipment">
+                              <ul class="nav sub-navbar-nav">
+                                   @if (roleId == 4)
+                                   {
+                                        <li class="sub-nav-item">
+                                    <a class="sub-nav-link" asp-page="/Equipment/add">Add Equipment</a>
+                                        </li>
+                                   }
+
+                                   <li class="sub-nav-item @(ViewBag.ActiveMenu == "mapping" ? "active" : "")">
+                                        <a class="sub-nav-link @(ViewBag.ActiveMenu == "mapping" ? "active" : "")"
+                                   asp-page="/Equipment/Mapping">
+                                             Mapping
+                                        </a>
+                                   </li>
+
+                                   <li class="sub-nav-item @(ViewBag.ActiveMenu == "monitoring" ? "active" : "")">
+                                <a class="sub-nav-link @(ViewBag.ActiveMenu == "monitoring" ? "active" : "")" asp-page="/Equipment/Monitoring">Monitoring</a>
+                                   </li>
+                              </ul>
+                         </div>
+                    </li>
+               }
+
+               @if (roleId == 4 || roleId == 2 || roleId == 3 || roleId == 5)
+               {
+                    <li class="nav-item">
+                    <a class="nav-link" asp-page="/action-required">
+                              <span class="nav-icon">
+                                   <iconify-icon icon="solar:danger-triangle-linear"></iconify-icon>
+                              </span>
+                              <span class="nav-text"> Action Required </span>
+                              <span class="badge bg-danger badge-pill text-end total-action"></span>
+                         </a>
+                    </li>
+               }
+
+               @if (roleId == 2 || roleId == 3)
+               {
+                    <li class="nav-item">
+                    <a class="nav-link @(ViewBag.ActiveMenu == "recycle-bin" ? "active" : "")" asp-page="/equipment/recycle-bin">
+                              <span class="nav-icon">
+                                   <iconify-icon icon="solar:trash-bin-trash-linear"></iconify-icon>
+                              </span>
+                              <span class="nav-text"> Recycle Bin </span>
+                         </a>
+                    </li>
+               }
+
+               @if (roleId == 1)
+               {
+                    <li class="nav-item">
+                    <a class="nav-link" asp-page="/user-management">
+                              <span class="nav-icon">
+                                   <iconify-icon icon="solar:users-group-two-rounded-outline"></iconify-icon>
+                              </span>
+                              <span class="nav-text"> User Management </span>
+                         </a>
+                    </li>
+               }
+
+               @if (roleId == 1)
+               {
+                    <li class="nav-item">
+                         <a class="nav-link menu-arrow" href="#sidebarMasterData" data-bs-toggle="collapse" role="button"
+                              aria-expanded="false" aria-controls="sidebarMasterData">
+                              <span class="nav-icon">
+                                   <iconify-icon icon="solar:case-round-outline"></iconify-icon>
+                              </span>
+                              <span class="nav-text"> Master Data </span>
+                         </a>
+                         <div class="collapse" id="sidebarMasterData">
+                              <ul class="nav sub-navbar-nav">
+                                   <li class="sub-nav-item">
+                                <a class="sub-nav-link" asp-page="/discipline">Discipline</a>
+                                   </li>
+                                   <li class="sub-nav-item">
+                                <a class="sub-nav-link" asp-page="/equipment-type">Equipment Type</a>
+                                   </li>
+                                   <li class="sub-nav-item">
+                                <a class="sub-nav-link" asp-page="/unit-area">Unit Area</a>
+                                   </li>
+                                   <li class="sub-nav-item">
+                                <a class="sub-nav-link" asp-page="/maintenance-area"> Maintenance Area</a>
+                                   </li>
+                                   <li class="sub-nav-item">
+                                <a class="sub-nav-link" asp-page="/configuration">Configuration</a>
+                                   </li>
+                              </ul>
+                         </div>
+                    </li>
+               }
+
+
+          </ul>
+     </div>
+</div>

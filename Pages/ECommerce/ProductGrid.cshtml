@@ -1,0 +1,598 @@
+@page "/ecommerce-product-grid"
+@model Velex.Pages.ECommerce.ProductGridModel
+
+@{
+     ViewBag.Title = "Product Grid";
+}
+
+  <div class="row">
+                         <div class="col-xl-4">
+                              <div class="card">
+                                   <div class="card-header border-0">
+                                        <div class="search-bar me-3 mb-1">
+                                             <span><i class="bx bx-search-alt"></i></span>
+                                             <input type="search" class="form-control" id="search"
+                                                  placeholder="Search ...">
+                                        </div>
+                                   </div>
+                              </div>
+                         </div>
+
+                         <div class="col-xl-8">
+                              <div class="card">
+                                   <div class="card-header border-0">
+                                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+                                             <div>
+                                                  <ol class="breadcrumb mb-0">
+                                                       <li class="breadcrumb-item fw-medium"><a
+                                                                 href="javascript: void(0);"
+                                                                 class="text-dark">Categories</a></li>
+                                                       <li class="breadcrumb-item active">All Product</li>
+                                                  </ol>
+                                                  <p class="mb-0 text-muted">Showing all <span
+                                                            class="text-dark fw-semibold">5,786</span> items results</p>
+                                             </div>
+
+                                             <div>
+                                                  <div class="d-flex flex-wrap gap-2">
+                                                       <button type="button" class="btn btn-outline-secondary me-1">
+                                                            <i class="bx bx-cog me-1"></i>
+                                                            More Setting
+                                                       </button>
+                                                       <button type="button" class="btn btn-outline-secondary me-1">
+                                                            <i class="bx bx-filter-alt me-1"></i>
+                                                            Filters
+                                                       </button>
+                                                       <a href="ecommerce-product-add"
+                                                            class="btn btn-success me-1"><i class="bx bx-plus"></i>
+                                                            New Product
+                                                       </a>
+                                                  </div>
+                                             </div>
+                                        </div>
+                                   </div>
+                              </div>
+                         </div>
+                    </div>
+
+
+                    <div class="row">
+                         <div class="col-xl-4 col-md-6">
+                              <div class="card">
+                                   <span class="position-absolute top-0 end-0 p-3">
+                                        <button type="button"
+                                             class="btn btn-soft-danger avatar-sm d-inline-flex align-items-center justify-content-center fs-20">
+                                             <iconify-icon icon="solar:heart-outline"></iconify-icon>
+                                        </button>
+                                   </span>
+
+                                   <img src="~/images/product/p-1.png" alt="" class="img-fluid ">
+
+                                   <div class="card-body">
+                                        <a href="ecommerce-product-details"
+                                             class="text-dark fw-medium fs-16 text-truncate d-block">
+                                             Men Black Slim Fit T-shirt
+                                        </a>
+
+                                        <div class="my-1">
+                                             <div class="d-flex gap-2 text-truncate">
+                                                  <span class="d-flex text-warning fs-18">
+                                                       <i class="bx bxs-star"></i>
+                                                       <i class="bx bxs-star"></i>
+                                                       <i class="bx bxs-star"></i>
+                                                       <i class="bx bxs-star"></i>
+                                                       <i class="bx bxs-star-half"></i>
+                                                  </span>
+                                                  <p class="fw-medium fs-15 text-dark mb-0">
+                                                       4.5 <span class="text-muted fs-13">(55 Review)</span>
+                                                  </p>
+                                             </div>
+                                        </div>
+
+                                        <hr class="mx-n3">
+
+                                        <div class="d-flex align-items-center mt-3 text-truncate">
+                                             <h4 class="d-flex align-items-center gap-1 mb-0">
+                                                  $80 <small class="text-muted"> (30% Off)</small>
+                                             </h4>
+
+                                             <div class="ms-auto d-flex gap-1">
+                                                  <a href="#" class="btn btn-sm btn-soft-primary">
+                                                       <i class='bx bx-cart fs-20'></i>
+                                                  </a>
+                                                  <a href="#" class="btn btn-sm btn-primary">
+                                                       Buy Now
+                                                  </a>
+                                             </div>
+                                        </div>
+                                   </div>
+
+                              </div>
+                         </div>
+
+                         <div class="col-xl-4 col-md-6">
+                              <div class="card">
+                                   <span class="position-absolute top-0 end-0 p-3">
+                                        <button type="button"
+                                             class="btn btn-soft-danger avatar-sm d-inline-flex align-items-center justify-content-center fs-20">
+                                             <iconify-icon icon="solar:heart-outline"></iconify-icon>
+                                        </button>
+                                   </span>
+
+                                   <img src="~/images/product/p-3.png" alt="" class="img-fluid ">
+
+                                   <div class="card-body">
+                                        <a href="ecommerce-product-details"
+                                             class="text-dark fw-medium fs-16 text-truncate d-block">Women
+                                             Red Dress</a>
+                                        <div class="my-1">
+                                             <div class="d-flex gap-2 text-truncate">
+                                                  <span class="d-flex text-warning fs-18">
+                                                       <i class="bx bxs-star"></i>
+                                                       <i class="bx bxs-star"></i>
+                                                       <i class="bx bxs-star"></i>
+                                                       <i class="bx bxs-star-half"></i>
+                                                  </span>
+                                                  <p class="fw-medium fs-15 text-dark mb-0">4.3 <span
+                                                            class="text-muted fs-13">(120 Reviews)</span></p>
+                                             </div>
+                                        </div>
+
+                                        <hr class="mx-n3">
+
+                                        <div class="d-flex align-items-center mt-3 text-truncate">
+                                             <h4 class="d-flex align-items-center gap-1 mb-0">$150 <small
+                                                       class="text-muted"> (25% Off)</small></h4>
+                                             <div class="ms-auto d-flex gap-1">
+                                                  <a href="#" class="btn btn-sm btn-soft-primary"><i
+                                                            class="bx bx-cart fs-20"></i></a>
+                                                  <a href="#" class="btn btn-sm btn-primary">Buy Now</a>
+                                             </div>
+                                        </div>
+                                   </div>
+                              </div>
+                         </div>
+
+                         <div class="col-xl-4 col-md-6">
+                              <div class="card">
+                                   <span class="position-absolute top-0 end-0 p-3">
+                                        <button type="button"
+                                             class="btn btn-soft-danger avatar-sm d-inline-flex align-items-center justify-content-center fs-20">
+                                             <iconify-icon icon="solar:heart-outline"></iconify-icon>
+                                        </button>
+                                   </span>
+
+                                   <img src="~/images/product/p-2.png" alt="" class="img-fluid ">
+
+                                   <div class="card-body">
+                                        <a href="ecommerce-product-details"
+                                             class="text-dark fw-medium fs-16 text-truncate d-block">Black
+                                             Leather Wallet</a>
+                                        <div class="my-1">
+                                             <div class="d-flex gap-2 text-truncate">
+                                                  <span class="d-flex text-warning fs-18">
+                                                       <i class="bx bxs-star"></i>
+                                                       <i class="bx bxs-star"></i>
+                                                       <i class="bx bxs-star"></i>
+                                                  </span>
+                                                  <p class="fw-medium fs-15 text-dark mb-0">4.0 <span
+                                                            class="text-muted fs-13">(75 Reviews)</span></p>
+                                             </div>
+                                        </div>
+
+                                        <hr class="mx-n3">
+
+                                        <div class="d-flex align-items-center mt-3 text-truncate">
+                                             <h4 class="d-flex align-items-center gap-1 mb-0">$45 <small
+                                                       class="text-muted"> (15% Off)</small></h4>
+                                             <div class="ms-auto d-flex gap-1">
+                                                  <a href="#" class="btn btn-sm btn-soft-primary"><i
+                                                            class="bx bx-cart fs-20"></i></a>
+                                                  <a href="#" class="btn btn-sm btn-primary">Buy Now</a>
+                                             </div>
+                                        </div>
+                                   </div>
+                              </div>
+                         </div>
+
+                         <div class="col-xl-4 col-md-6">
+                              <div class="card">
+                                   <span class="position-absolute top-0 end-0 p-3">
+                                        <button type="button"
+                                             class="btn btn-soft-danger avatar-sm d-inline-flex align-items-center justify-content-center fs-20">
+                                             <iconify-icon icon="solar:heart-outline"></iconify-icon>
+                                        </button>
+                                   </span>
+
+                                   <img src="~/images/product/p-5.png" alt="" class="img-fluid ">
+
+                                   <div class="card-body">
+                                        <a href="ecommerce-product-details"
+                                             class="text-dark fw-medium fs-16 text-truncate d-block">Men
+                                             Grey Jeans</a>
+                                        <div class="my-1">
+                                             <div class="d-flex gap-2 text-truncate">
+                                                  <span class="d-flex text-warning fs-18">
+                                                       <i class="bx bxs-star"></i>
+                                                       <i class="bx bxs-star"></i>
+                                                       <i class="bx bxs-star-half"></i>
+                                                  </span>
+                                                  <p class="fw-medium fs-15 text-dark mb-0">4.2 <span
+                                                            class="text-muted fs-13">(95 Reviews)</span></p>
+                                             </div>
+                                        </div>
+
+                                        <hr class="mx-n3">
+
+                                        <div class="d-flex align-items-center mt-3 text-truncate">
+                                             <h4 class="d-flex align-items-center gap-1 mb-0">$65 <small
+                                                       class="text-muted"> (10% Off)</small></h4>
+                                             <div class="ms-auto d-flex gap-1">
+                                                  <a href="#" class="btn btn-sm btn-soft-primary"><i
+                                                            class="bx bx-cart fs-20"></i></a>
+                                                  <a href="#" class="btn btn-sm btn-primary">Buy Now</a>
+                                             </div>
+                                        </div>
+                                   </div>
+                              </div>
+                         </div>
+
+                         <div class="col-xl-4 col-md-6">
+                              <div class="card">
+                                   <span class="position-absolute top-0 end-0 p-3">
+                                        <button type="button"
+                                             class="btn btn-soft-danger avatar-sm d-inline-flex align-items-center justify-content-center fs-20">
+                                             <iconify-icon icon="solar:heart-outline"></iconify-icon>
+                                        </button>
+                                   </span>
+
+                                   <img src="~/images/product/p-4.png" alt="" class="img-fluid ">
+
+                                   <div class="card-body">
+                                        <a href="ecommerce-product-details"
+                                             class="text-dark fw-medium fs-16 text-truncate d-block">Women
+                                             White Sneakers</a>
+                                        <div class="my-1">
+                                             <div class="d-flex gap-2 text-truncate">
+                                                  <span class="d-flex text-warning fs-18">
+                                                       <i class="bx bxs-star"></i>
+                                                       <i class="bx bxs-star"></i>
+                                                       <i class="bx bxs-star"></i>
+                                                       <i class="bx bxs-star-half"></i>
+                                                  </span>
+                                                  <p class="fw-medium fs-15 text-dark mb-0">4.4 <span
+                                                            class="text-muted fs-13">(110 Reviews)</span></p>
+                                             </div>
+                                        </div>
+
+                                        <hr class="mx-n3">
+
+                                        <div class="d-flex align-items-center mt-3 text-truncate">
+                                             <h4 class="d-flex align-items-center gap-1 mb-0">$85 <small
+                                                       class="text-muted"> (30% Off)</small></h4>
+                                             <div class="ms-auto d-flex gap-1">
+                                                  <a href="#" class="btn btn-sm btn-soft-primary"><i
+                                                            class="bx bx-cart fs-20"></i></a>
+                                                  <a href="#" class="btn btn-sm btn-primary">Buy Now</a>
+                                             </div>
+                                        </div>
+                                   </div>
+                              </div>
+                         </div>
+
+                         <div class="col-xl-4 col-md-6">
+                              <div class="card">
+                                   <span class="position-absolute top-0 end-0 p-3">
+                                        <button type="button"
+                                             class="btn btn-soft-danger avatar-sm d-inline-flex align-items-center justify-content-center fs-20">
+                                             <iconify-icon icon="solar:heart-outline"></iconify-icon>
+                                        </button>
+                                   </span>
+
+                                   <img src="~/images/product/p-6.png" alt="" class="img-fluid ">
+
+                                   <div class="card-body">
+                                        <a href="ecommerce-product-details"
+                                             class="text-dark fw-medium fs-16 text-truncate d-block">Sporty Backpack</a>
+                                        <div class="my-1">
+                                             <div class="d-flex gap-2 text-truncate">
+                                                  <span class="d-flex text-warning fs-18">
+                                                       <i class="bx bxs-star"></i>
+                                                       <i class="bx bxs-star"></i>
+                                                       <i class="bx bxs-star"></i>
+                                                  </span>
+                                                  <p class="fw-medium fs-15 text-dark mb-0">4.2 <span
+                                                            class="text-muted fs-13">(60 Reviews)</span></p>
+                                             </div>
+                                        </div>
+
+                                        <hr class="mx-n3">
+
+                                        <div class="d-flex align-items-center mt-3 text-truncate">
+                                             <h4 class="d-flex align-items-center gap-1 mb-0">$45 <small
+                                                       class="text-muted"> (25% Off)</small></h4>
+                                             <div class="ms-auto d-flex gap-1">
+                                                  <a href="#" class="btn btn-sm btn-soft-primary"><i
+                                                            class="bx bx-cart fs-20"></i></a>
+                                                  <a href="#" class="btn btn-sm btn-primary">Buy Now</a>
+                                             </div>
+                                        </div>
+                                   </div>
+                              </div>
+                         </div>
+                         <div class="col-xl-4 col-md-6">
+                              <div class="card">
+                                   <span class="position-absolute top-0 end-0 p-3">
+                                        <button type="button"
+                                             class="btn btn-soft-danger avatar-sm d-inline-flex align-items-center justify-content-center fs-20">
+                                             <iconify-icon icon="solar:heart-outline"></iconify-icon>
+                                        </button>
+                                   </span>
+
+                                   <img src="~/images/product/p-7.png" alt="" class="img-fluid ">
+
+                                   <div class="card-body">
+                                        <a href="ecommerce-product-details"
+                                             class="text-dark fw-medium fs-16 text-truncate d-block">Leather Messenger
+                                             Bag</a>
+                                        <div class="my-1">
+                                             <div class="d-flex gap-2 text-truncate">
+                                                  <span class="d-flex text-warning fs-18">
+                                                       <i class="bx bxs-star"></i>
+                                                       <i class="bx bxs-star"></i>
+                                                       <i class="bx bxs-star"></i>
+                                                       <i class="bx bxs-star-half"></i>
+                                                  </span>
+                                                  <p class="fw-medium fs-15 text-dark mb-0">4.6 <span
+                                                            class="text-muted fs-13">(90 Reviews)</span></p>
+                                             </div>
+                                        </div>
+
+                                        <hr class="mx-n3">
+
+                                        <div class="d-flex align-items-center mt-3 text-truncate">
+                                             <h4 class="d-flex align-items-center gap-1 mb-0">$120 <small
+                                                       class="text-muted"> (20% Off)</small></h4>
+                                             <div class="ms-auto d-flex gap-1">
+                                                  <a href="#" class="btn btn-sm btn-soft-primary"><i
+                                                            class="bx bx-cart fs-20"></i></a>
+                                                  <a href="#" class="btn btn-sm btn-primary">Buy Now</a>
+                                             </div>
+                                        </div>
+                                   </div>
+                              </div>
+                         </div>
+
+                         <div class="col-xl-4 col-md-6">
+                              <div class="card">
+                                   <span class="position-absolute top-0 end-0 p-3">
+                                        <button type="button"
+                                             class="btn btn-soft-danger avatar-sm d-inline-flex align-items-center justify-content-center fs-20">
+                                             <iconify-icon icon="solar:heart-outline"></iconify-icon>
+                                        </button>
+                                   </span>
+
+                                   <img src="~/images/product/p-8.png" alt="" class="img-fluid ">
+
+                                   <div class="card-body">
+                                        <a href="ecommerce-product-details"
+                                             class="text-dark fw-medium fs-16 text-truncate d-block">Men
+                                             Casual Watch</a>
+                                        <div class="my-1">
+                                             <div class="d-flex gap-2 text-truncate">
+                                                  <span class="d-flex text-warning fs-18">
+                                                       <i class="bx bxs-star"></i>
+                                                       <i class="bx bxs-star"></i>
+                                                       <i class="bx bxs-star-half"></i>
+                                                  </span>
+                                                  <p class="fw-medium fs-15 text-dark mb-0">4.3 <span
+                                                            class="text-muted fs-13">(80 Reviews)</span></p>
+                                             </div>
+                                        </div>
+
+                                        <hr class="mx-n3">
+
+                                        <div class="d-flex align-items-center mt-3 text-truncate">
+                                             <h4 class="d-flex align-items-center gap-1 mb-0">$55 <small
+                                                       class="text-muted"> (10% Off)</small></h4>
+                                             <div class="ms-auto d-flex gap-1">
+                                                  <a href="#" class="btn btn-sm btn-soft-primary"><i
+                                                            class="bx bx-cart fs-20"></i></a>
+                                                  <a href="#" class="btn btn-sm btn-primary">Buy Now</a>
+                                             </div>
+                                        </div>
+                                   </div>
+                              </div>
+                         </div>
+
+                         <div class="col-xl-4 col-md-6">
+                              <div class="card">
+                                   <span class="position-absolute top-0 end-0 p-3">
+                                        <button type="button"
+                                             class="btn btn-soft-danger avatar-sm d-inline-flex align-items-center justify-content-center fs-20">
+                                             <iconify-icon icon="solar:heart-outline"></iconify-icon>
+                                        </button>
+                                   </span>
+
+                                   <img src="~/images/product/p-9.png" alt="" class="img-fluid ">
+
+                                   <div class="card-body">
+                                        <a href="ecommerce-product-details"
+                                             class="text-dark fw-medium fs-16 text-truncate d-block">Stylish
+                                             Sunglasses</a>
+                                        <div class="my-1">
+                                             <div class="d-flex gap-2 text-truncate">
+                                                  <span class="d-flex text-warning fs-18">
+                                                       <i class="bx bxs-star"></i>
+                                                       <i class="bx bxs-star"></i>
+                                                       <i class="bx bxs-star-half"></i>
+                                                  </span>
+                                                  <p class="fw-medium fs-15 text-dark mb-0">4.4 <span
+                                                            class="text-muted fs-13">(70 Reviews)</span></p>
+                                             </div>
+                                        </div>
+
+                                        <hr class="mx-n3">
+
+                                        <div class="d-flex align-items-center mt-3 text-truncate">
+                                             <h4 class="d-flex align-items-center gap-1 mb-0">$40 <small
+                                                       class="text-muted"> (5% Off)</small></h4>
+                                             <div class="ms-auto d-flex gap-1">
+                                                  <a href="#" class="btn btn-sm btn-soft-primary"><i
+                                                            class="bx bx-cart fs-20"></i></a>
+                                                  <a href="#" class="btn btn-sm btn-primary">Buy Now</a>
+                                             </div>
+                                        </div>
+                                   </div>
+                              </div>
+                         </div>
+
+                         <div class="col-xl-4 col-md-6">
+                              <div class="card">
+                                   <span class="position-absolute top-0 end-0 p-3">
+                                        <button type="button"
+                                             class="btn btn-soft-danger avatar-sm d-inline-flex align-items-center justify-content-center fs-20">
+                                             <iconify-icon icon="solar:heart-outline"></iconify-icon>
+                                        </button>
+                                   </span>
+
+                                   <img src="~/images/product/p-10.png" alt="" class="img-fluid ">
+
+                                   <div class="card-body">
+                                        <a href="ecommerce-product-details"
+                                             class="text-dark fw-medium fs-16 text-truncate d-block">Portable Bluetooth
+                                             Speaker</a>
+                                        <div class="my-1">
+                                             <div class="d-flex gap-2 text-truncate">
+                                                  <span class="d-flex text-warning fs-18">
+                                                       <i class="bx bxs-star"></i>
+                                                       <i class="bx bxs-star"></i>
+                                                       <i class="bx bxs-star"></i>
+                                                  </span>
+                                                  <p class="fw-medium fs-15 text-dark mb-0">4.5 <span
+                                                            class="text-muted fs-13">(50 Reviews)</span></p>
+                                             </div>
+                                        </div>
+
+                                        <hr class="mx-n3">
+
+                                        <div class="d-flex align-items-center mt-3 text-truncate">
+                                             <h4 class="d-flex align-items-center gap-1 mb-0">$75 <small
+                                                       class="text-muted"> (30% Off)</small></h4>
+                                             <div class="ms-auto d-flex gap-1">
+                                                  <a href="#" class="btn btn-sm btn-soft-primary"><i
+                                                            class="bx bx-cart fs-20"></i></a>
+                                                  <a href="#" class="btn btn-sm btn-primary">Buy Now</a>
+                                             </div>
+                                        </div>
+                                   </div>
+                              </div>
+                         </div>
+
+                         <div class="col-xl-4 col-md-6">
+                              <div class="card">
+                                   <span class="position-absolute top-0 end-0 p-3">
+                                        <button type="button"
+                                             class="btn btn-soft-danger avatar-sm d-inline-flex align-items-center justify-content-center fs-20">
+                                             <iconify-icon icon="solar:heart-outline"></iconify-icon>
+                                        </button>
+                                   </span>
+
+                                   <img src="~/images/product/p-11.png" alt="" class="img-fluid ">
+
+                                   <div class="card-body">
+                                        <a href="ecommerce-product-details"
+                                             class="text-dark fw-medium fs-16 text-truncate d-block">Wireless
+                                             Headphones</a>
+                                        <div class="my-1">
+                                             <div class="d-flex gap-2 text-truncate">
+                                                  <span class="d-flex text-warning fs-18">
+                                                       <i class="bx bxs-star"></i>
+                                                       <i class="bx bxs-star"></i>
+                                                       <i class="bx bxs-star"></i>
+                                                       <i class="bx bxs-star-half"></i>
+                                                  </span>
+                                                  <p class="fw-medium fs-15 text-dark mb-0">4.7 <span
+                                                            class="text-muted fs-13">(125 Reviews)</span></p>
+                                             </div>
+                                        </div>
+
+                                        <hr class="mx-n3">
+
+                                        <div class="d-flex align-items-center mt-3 text-truncate">
+                                             <h4 class="d-flex align-items-center gap-1 mb-0">$120 <small
+                                                       class="text-muted"> (15% Off)</small></h4>
+                                             <div class="ms-auto d-flex gap-1">
+                                                  <a href="#" class="btn btn-sm btn-soft-primary"><i
+                                                            class="bx bx-cart fs-20"></i></a>
+                                                  <a href="#" class="btn btn-sm btn-primary">Buy Now</a>
+                                             </div>
+                                        </div>
+                                   </div>
+                              </div>
+                         </div>
+
+                         <div class="col-xl-4 col-md-6">
+                              <div class="card">
+                                   <span class="position-absolute top-0 end-0 p-3">
+                                        <button type="button"
+                                             class="btn btn-soft-danger avatar-sm d-inline-flex align-items-center justify-content-center fs-20">
+                                             <iconify-icon icon="solar:heart-outline"></iconify-icon>
+                                        </button>
+                                   </span>
+
+                                   <img src="~/images/product/p-12.png" alt="" class="img-fluid ">
+
+                                   <div class="card-body">
+                                        <a href="ecommerce-product-details"
+                                             class="text-dark fw-medium fs-16 text-truncate d-block">Smart
+                                             Fitness Tracker</a>
+                                        <div class="my-1">
+                                             <div class="d-flex gap-2 text-truncate">
+                                                  <span class="d-flex text-warning fs-18">
+                                                       <i class="bx bxs-star"></i>
+                                                       <i class="bx bxs-star"></i>
+                                                       <i class="bx bxs-star"></i>
+                                                       <i class="bx bxs-star-half"></i>
+                                                  </span>
+                                                  <p class="fw-medium fs-15 text-dark mb-0">4.6 <span
+                                                            class="text-muted fs-13">(150 Reviews)</span></p>
+                                             </div>
+                                        </div>
+
+                                        <hr class="mx-n3">
+
+                                        <div class="d-flex align-items-center mt-3 text-truncate">
+                                             <h4 class="d-flex align-items-center gap-1 mb-0">$99 <small
+                                                       class="text-muted"> (10% Off)</small></h4>
+                                             <div class="ms-auto d-flex gap-1">
+                                                  <a href="#" class="btn btn-sm btn-soft-primary"><i
+                                                            class="bx bx-cart fs-20"></i></a>
+                                                  <a href="#" class="btn btn-sm btn-primary">Buy Now</a>
+                                             </div>
+                                        </div>
+                                   </div>
+                              </div>
+                         </div>
+
+                    </div>
+
+                    <div class="py-3 border-top">
+                         <nav aria-label="Page navigation example">
+                              <ul class="pagination justify-content-end mb-0">
+                                   <li class="page-item"><a class="page-link" href="javascript:void(0);">Previous</a>
+                                   </li>
+                                   <li class="page-item active"><a class="page-link" href="javascript:void(0);">1</a>
+                                   </li>
+                                   <li class="page-item"><a class="page-link" href="javascript:void(0);">2</a></li>
+                                   <li class="page-item"><a class="page-link" href="javascript:void(0);">3</a></li>
+                                   <li class="page-item"><a class="page-link" href="javascript:void(0);">Next</a></li>
+                              </ul>
+                         </nav>
+                    </div>
+
+@section scripts
+{
+     <!-- Page Js -->
+     <script src="~/js/pages/ecommerce-product-details.js"></script>
+}

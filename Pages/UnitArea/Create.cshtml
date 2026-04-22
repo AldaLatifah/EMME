@@ -1,0 +1,43 @@
+@page "/unit-area/create"
+@model Velex.Pages.UnitArea.CreateModel
+
+<div class="row">
+    <div class="col-xl-12">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="card-title">Create Unit Area</h4>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    <div class="mb-3">
+                        <label class="form-label">Code</label>
+                        <input asp-for="Item.Code" class="form-control" />
+                        <span asp-validation-for="Item.Code" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Name</label>
+                        <input asp-for="Item.Name" class="form-control" />
+                        <span asp-validation-for="Item.Name" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3 form-check">
+                        <input asp-for="Item.Status" class="form-check-input" />
+                        <label class="form-check-label" for="Item_Status">Active</label>
+                    </div>
+                    <button type="submit" class="btn btn-primary" id="btnSaveUnitCreate">Save</button>
+                    <a href="/unit-area" class="btn btn-outline-secondary">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    (() => {
+        const form = document.querySelector('form[method="post"]');
+        const btn = document.getElementById('btnSaveUnitCreate');
+        form?.addEventListener('submit', () => {
+            if (!btn) return;
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>Saving...';
+        });
+    })();
+</script>

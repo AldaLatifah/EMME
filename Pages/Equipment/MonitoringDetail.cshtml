@@ -1,0 +1,251 @@
+@page "/equipment/monitoring/{id}"
+@model Velex.Pages.Equipment.MonitoringDetailModel
+@inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Antiforgery
+@{
+    ViewBag.ActiveMenu = "monitoring";
+    int equipmentStatus = ViewData["EquipmentStatus"] as int? ?? 0;
+
+    string statusText = equipmentStatus switch
+    {
+        0 => "Not Running",
+        1 => "Idle",
+        2 => "Running",
+        3 => "No Install Ready To Use",
+        _ => "Unknown"
+    };
+
+    bool allowRepair = ViewData["AllowRepair"] as bool? ?? false;
+    bool allowActivity = ViewData["AllowActivity"] as bool? ?? false;
+}
+
+@section Styles {
+    <link href="~/css/monitoring.css" rel="stylesheet" type="text/css" asp-append-version="true" />
+    <link href="~/vendor/datatables/datatables.min.css" rel="stylesheet" type="text/css" asp-append-version="true">
+}
+
+<div class="monitoring-wrapper">
+    <div class="row">
+        <div class="col-xl-12 d-flex justify-content-between align-items-center mb-2">
+            <h4 class="mb-0">Monitoring @(ViewData["TagNumber"] ?? "-") <i class="bx bx-info-circle" id="gi-view"></i></h4>
+            <div class="d-flex align-items-center" id="dropdownlist-status">
+                <label for="dropdown-status" class="me-2">Equipment:</label>
+
+                <div class="dropdown">
+                    <button class="btn btn-light dropdown-toggle"
+                            type="button"
+                            id="dropdownMenuButton"
+                            data-bs-toggle="dropdown">
+                        <span id="selectedStatus" class="equipment-status">
+                            @statusText
+                        </span>
+                        <i class="bi bi-chevron-down"></i>
+                    </button>
+
+                    <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                        <li>
+                            <button class="dropdown-item ds-item"
+                                    data-value="0" >
+                                Not Running
+                            </button>
+                        </li>
+                        <li>
+                            <button class="dropdown-item ds-item" data-value="1">
+                                Idle
+                            </button>
+                        </li>
+                        <li>
+                            <button class="dropdown-item ds-item" data-value="2" >
+                                Running
+                            </button>
+                        </li>
+                        <li>
+                            <button class="dropdown-item ds-item" data-value="3" >
+                                No Install Ready To Use
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="col-xl-12">
+            <div class="card shadow-sm pt-2">
+                <div class="card-body p-0">
+                    <ul class="nav nav-tabs" id="activityTab" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <a href="#tab-updates" id="tab-updates-tab" data-bs-toggle="tab" class="nav-link active">
+                                <span class="d-none d-sm-block">Update Activity</span>
+                            </a>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <a href="#tab-issues" id="tab-issues-tab" data-bs-toggle="tab" class="nav-link">
+                                <span class="d-none d-sm-block">Issue</span>
+                            </a>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <a href="#tab-repairs" id="tab-repairs-tab" data-bs-toggle="tab" class="nav-link">
+                                <span class="d-none d-sm-block">Repair</span>
+                            </a>
+                        </li>
+                    </ul>
+
+                    <div class="tab-content p-0 mt-2" id="activityTabContent">
+                        <div class="tab-pane fade show active" id="tab-updates" role="tabpanel"
+                            aria-labelledby="tab-updates-tab">
+                            <div class="row ps-3 pe-3">
+                                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                                    <h4 class="m-0">Report</h4>
+                                    <input type="date" id="activity-date-start" class="form-control w-auto">
+                                    <span class="text-muted">to</span>
+                                    <input type="date" id="activity-date-end" class="form-control w-auto">
+                                    <div class="position-relative">
+                                        <i class="bx bx-search position-absolute top-50 start-0 translate-middle-y ms-2 text-muted"></i>
+                                        <input type="text" id="activity-search" class="form-control ps-4" placeholder="Search..." style="max-width: 300px;" autocomplete="off" data-bs-toggle="popover" data-bs-placement="top" data-bs-trigger="focus" data-bs-content="Search by code activity, monitoring information, or item to be follow up">
+                                    </div>
+                                    <button class="btn btn-soft-secondary" id="btnAddActivity" @(allowActivity ? "" : "disabled") style="white-space: nowrap;">
+                                        <i class="bx bx-plus-circle"></i> Add Monitoring Activity
+                                    </button>
+                                </div>
+                            </div>
+                            <table class="table table-borderless align-middle mb-0 w-100" id="activity-table">
+                                <thead>
+                                    <tr>
+                                        <th>Activity</th>
+                                        <th>Date</th>
+                                        <th>Monitoring</th>
+                                        <th>Item to be follow up</th>
+                                        <th>Update</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="rows"></tbody>
+                            </table>
+                        </div>
+
+                        <div class="tab-pane fade" id="tab-issues" role="tabpanel" aria-labelledby="tab-issues-tab">
+                            <div class="row ps-3 pe-3">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <h4 class="m-0">List Issue</h4>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <div class="position-relative">
+                                            <i class="bx bx-search position-absolute top-50 start-0 translate-middle-y ms-2 text-muted"></i>
+                                            <input type="text" id="issue-search" class="form-control ps-4" placeholder="Search..." autocomplete="off" style="max-width: 300px;" data-bs-toggle="popover" data-bs-trigger="focus" data-bs-content="Search by Issue, Created By, Created Date, Closed Date and Status Issue">
+                                        </div>
+                                        <button class="btn btn-soft-secondary" id="btnAddIssue"><i class="bx bx-plus-circle"></i> Add Issue</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <table class="table table-borderless align-middle mb-0 w-100" id="issue-table">
+                                <thead>
+                                    <tr>
+                                        <th>Issue</th>
+                                        <th>Created By</th>
+                                        <th>Created Date</th>
+                                        <th>Closed Date</th>
+                                        <th>Status Issue</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="tab-pane fade" id="tab-repairs" role="tabpanel" aria-labelledby="tab-repairs-tab">
+                            <div class="row ps-3 pe-3">
+                                <div class="d-flex justify-content-between align-items-center px-2">
+                                    <h4 class="m-0">List Repair</h4>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <div class="position-relative">
+                                            <i class="bx bx-search position-absolute top-50 start-0 translate-middle-y ms-2 text-muted"></i>
+                                            <input type="text" id="repair-search" autocomplete="off" class="form-control ps-4" placeholder="Search by title or notes ..." style="max-width: 350px;" data-bs-toggle="popover" data-bs-placement="top" data-bs-trigger="focus" data-bs-content="Search by title or note">
+                                        </div>
+
+                                        <button class="btn btn-soft-secondary" id="btnAddRepair" @(allowRepair? "" : "disabled")>
+                                            <i class="bx bx-plus-circle"></i> Add Repair
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-hover table-borderless align-middle mb-0 w-100" id="repair-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Title Repair</th>
+                                            <th width="20%">Start Date</th>
+                                            <th width="20%">End Date</th>
+                                            <th>Notes</th>
+                                            <th>
+                                                Repair Status
+                                                <span class="info-badge"
+                                                    tabindex="0"
+                                                    role="button"
+                                                    data-bs-toggle="popover"
+                                                    data-bs-custom-class="repair-popover"
+                                                    data-bs-trigger="hover focus"
+                                                    data-bs-html="true"
+                                                    data-bs-placement="top"
+                                                    data-bs-content="
+                                                        <div class='popover-content-custom'>
+                                                            <div class='fw-bold mb-1 text-secondary'>REPAIR STATUS INFORMATION</div>
+                                                            <div>
+                                                                <span class='text-black fw-semibold'>MINOR</span>&nbsp;: Repair in 1–14 days
+                                                            </div>
+                                                            <div>
+                                                                <span class='text-black fw-semibold'>MAYOR</span>&nbsp;: Repair more than 14 days
+                                                            </div>
+                                                        </div>
+                                                    ">
+                                                    <i class='bx bx-question-mark'></i>
+                                                </span>
+                                            </th>
+                                            <th>
+                                                Time Status
+                                                <span class="info-badge"
+                                                    tabindex="0"
+                                                    role="button"
+                                                    data-bs-toggle="popover"
+                                                    data-bs-trigger="hover focus"
+                                                    data-bs-html="true"
+                                                    data-bs-placement="top"
+                                                    data-bs-content="
+                                                        <div class='popover-content-custom'>
+                                                            <div class='fw-bold mb-1 text-secondary'>TIME STATUS INFORMATION</div>
+                                                            <div><span class='text-success fw-semibold'>ONTIME</span> : Repair in 1–2 days</div>
+                                                            <div><span class='text-warning fw-semibold'>LIGHT DELAY</span> : Repair in 3–4 days</div>
+                                                            <div><span class='text-danger fw-semibold'>DELAY</span> : Repair more than 4 days</div>
+                                                        </div>
+                                                    ">
+                                                    <i class='bx bx-question-mark'></i>
+                                                </span>
+                                            </th>
+                                            <th>Progress</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    @await Html.PartialAsync("MonitoringPartial/_CanvasActivity", Model)
+    @await Html.PartialAsync("MonitoringPartial/_CanvasIssue", Model)
+    @await Html.PartialAsync("MonitoringPartial/_CanvasRepair", Model)
+    @await Html.PartialAsync("MappingPartial/_CanvasBasicInformation", Model)
+    @await Html.PartialAsync("MappingPartial/_ModalInformation", Model)
+    <input type="hidden" name="__RequestVerificationToken" value="@Antiforgery.GetAndStoreTokens(HttpContext).RequestToken" />
+</div>
+
+@section Scripts {
+    <script>
+        const EQUIPMENT_ID = @RouteData.Values["id"];
+        const EQUIPMENT_STATUS = Number(@equipmentStatus);
+        const ALLOWED_REPAIR = @allowRepair.ToString().ToLower();
+        const ALLOWED_ACTIVITY = @allowActivity.ToString().ToLower();
+
+    </script>
+    <script src="~/vendor/datatables/datatables.min.js" defer asp-append-version="true"></script>
+    <script src="~/js/pages/detail-monitoring.js" defer asp-append-version="true"></script>
+}

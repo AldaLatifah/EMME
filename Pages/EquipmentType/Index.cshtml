@@ -1,0 +1,45 @@
+@page "/equipment-type"
+@model Velex.Pages.EquipmentType.IndexModel
+@inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Antiforgery
+
+@section Styles {
+    <link href="~/vendor/datatables/datatables.min.css" rel="stylesheet" type="text/css" asp-append-version="true">
+}
+
+<div class="row">
+    <div class="col-xl-12">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h4 class="card-title mb-0">Equipment Types</h4>
+                <div class="d-flex align-items-center gap-2">
+                     <div class="position-relative">
+                        <i class="bx bx-search position-absolute top-50 start-0 translate-middle-y ms-3 text-secondary"></i>
+                        <input type="text" id="custom-search" class="form-control ps-5" placeholder="Search...">
+                    </div>
+                    <a href="/equipment-type/create" class="btn btn-primary">Add Equipment Type</a>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-borderless align-middle mb-0 w-100" id="equipment-type-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Discipline</th>
+                                <th>Status</th>
+                                <th class="text-end">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <input type="hidden" name="__RequestVerificationToken" value="@Antiforgery.GetAndStoreTokens(HttpContext).RequestToken" />
+</div>
+
+@section Scripts {
+    <script src="~/vendor/datatables/datatables.min.js" defer asp-append-version="true"></script>
+    <script src="~/js/pages/equipment-type.js" defer asp-append-version="true"></script>
+}

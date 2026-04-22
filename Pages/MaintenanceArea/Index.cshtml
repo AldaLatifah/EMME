@@ -1,0 +1,68 @@
+@page "/maintenance-area"
+@model Velex.Pages.MaintenanceArea.IndexModel
+
+<div class="row">
+    <div class="col-xl-12">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h4 class="card-title">Maintenance Areas</h4>
+                <a href="/maintenance-area/create" class="btn btn-sm btn-primary">Add Maintenance Area</a>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Unit Areas</th>
+                                <th class="text-end">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var r in Model.Items)
+                            {
+                                <tr>
+                                    <td>@r.Name</td>
+                                    <td>@string.Join(", ", r.Codes)</td>
+                                    <td class="text-end">
+                                        <a class="btn btn-sm btn-outline-primary"
+                                            href="/maintenance-area/edit/@r.Id">Edit</a>
+                                        <form method="post" asp-page-handler="Delete" asp-route-id="@r.Id" class="d-inline">
+                                            <button type="submit"
+                                                class="btn btn-sm btn-outline-danger btn-delete">Delete</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    (() => {
+        document.querySelectorAll(".btn-delete").forEach(btn => {
+            btn.addEventListener("click", function (e) {
+                e.preventDefault();
+                const form = this.closest("form");
+
+                Swal.fire({
+                    title: "Yakin hapus Unit Area?",
+                    text: "Unit area yang dihapus tidak bisa dikembalikan.",
+                    icon: "warning",
+                    showCancelButton: true,
+                    confirmButtonText: "Ya, hapus!",
+                    cancelButtonText: "Batal"
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        this.disabled = true;
+                        this.innerHTML = '<span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>Deleting...';
+                        form.submit();
+                    }
+                });
+            });
+        });
+    })();
+</script>

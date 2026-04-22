@@ -1,0 +1,97 @@
+@page "/notifications"
+@model Velex.Pages.Notifications.IndexModel
+@inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Antiforgery
+@{
+    ViewData["Title"] = "Notifications";
+}
+
+@section Styles {
+    <link href="~/vendor/datatables/datatables.min.css" rel="stylesheet" type="text/css" asp-append-version="true">
+}
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="card-title">All Notifications</h4>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table id="notifications-table"
+                        class="table table-striped table-bordered dt-responsive nowrap w-100">
+                        <thead>
+                            <tr>
+                                <th>Message</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <input type="hidden" name="__RequestVerificationToken"
+        value="@Antiforgery.GetAndStoreTokens(HttpContext).RequestToken" />
+</div>
+
+@section Scripts {
+    <script src="~/vendor/datatables/datatables.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('#notifications-table').DataTable({
+                serverSide: true,
+                processing: true,
+                ajax: {
+                    url: '/notifications?handler=LoadData',
+                    type: 'POST',
+                    contentType: 'application/json',
+                    headers: {
+                        "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val()
+                    },
+                    data: function (d) {
+                        return JSON.stringify(d);
+                    }
+                },
+                columns: [
+                    { data: 'message', name: 'Message' },
+                    { data: 'date', name: 'Date' },
+                    { 
+                        data: 'status', 
+                        name: 'Status',
+                        render: function(data, type, row) {
+                            if (data) {
+                                return '<span class="badge bg-success">Read</span>';
+                            } else {
+                                return '<span class="badge bg-danger">Unread</span>';
+                            }
+                        }
+                    },
+                    {
+                        data: null,
+                        orderable: false,
+                        render: function(data, type, row) {
+                            return `<a href="/equipment/mapping/${row.mappingId}" 
+                                       class="btn btn-sm btn-primary notification-link" 
+                                       data-id="${row.id}">View</a>`;
+                        }
+                    }
+                ],
+                order: [[1, 'desc']]
+            });
+
+            $(document).on('click', '.notification-link', function () {
+                var id = $(this).data('id');
+                if (id) {
+                    fetch(`/api/notifications/read/${id}`, {
+                        method: 'POST',
+                        keepalive: true
+                    });
+                }
+            });
+        });
+    </script>
+}

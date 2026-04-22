@@ -1,0 +1,42 @@
+@page "/unit-area"
+@model Velex.Pages.UnitArea.IndexModel
+
+<div class="row">
+    <div class="col-xl-12">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h4 class="card-title">Unit Areas</h4>
+                <a href="/unit-area/create" class="btn btn-sm btn-primary">Add Unit Area</a>
+            </div>
+            <div class="card-body">
+                <div class="row mb-2">
+                    <div class="col-md-4">
+                        <div class="search-box">
+                            <input type="text" class="form-control" id="search-input" placeholder="Search...">
+                            <i class="ri-search-line search-icon"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    @Html.AntiForgeryToken()
+                    <table id="unit-area-table" class="table table-striped table-bordered dt-responsive nowrap w-100">
+                        <thead>
+                            <tr>
+                                <th>Code</th>
+                                <th>Name</th>
+                                <th>Status</th>
+                                <th class="text-end">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/vendor/datatables/datatables.min.js" defer asp-append-version="true"></script>
+    <script src="~/js/pages/unit-area.js" defer asp-append-version="true"></script>
+}

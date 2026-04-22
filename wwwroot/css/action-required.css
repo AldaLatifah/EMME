@@ -1,0 +1,44 @@
+/* action-required.css */
+
+/* Table styling */
+#table-action {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#table-action thead th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+    border-bottom: 1px solid #dee2e6;
+    text-align: left;
+}
+
+#table-action tbody tr td {
+    vertical-align: middle;
+    border-bottom: 1px solid #dee2e6;
+    cursor: pointer;
+}
+
+#custom-search:focus {
+    outline: none;
+    box-shadow: none;
+    border-color: #ced4da;
+}
+
+.mw-custom-search{
+    min-width: 400px !important;
+}
+
+
+@media (max-width: 576px) {
+    .mw-custom-search{
+        max-width: 240px !important;
+        min-width: 180px !important;
+        margin-right: 5px;
+    }
+    .card-header.d-flex.justify-content-end.border-bottom-0.gap-2{
+        gap: 0 !important;
+    }
+}
+
+

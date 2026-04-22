@@ -1,0 +1,16 @@
+<!-- Title Meta -->
+<meta charset="utf-8" />
+@{
+    var title = ViewBag.Title != null
+    ? ViewBag.Title + " | EMME - APP"
+    : "EMME - APP";
+}
+<title>@title</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="EMME APPLICATION" />
+<meta name="author" content="Techzaa" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="app-base-url" content="@Url.Content("~/")">
+
+<!-- App favicon -->
+<link rel="shortcut icon" href="~/images/logo/favicon.png">

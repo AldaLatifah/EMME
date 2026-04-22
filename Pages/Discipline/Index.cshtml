@@ -1,0 +1,65 @@
+@page "/discipline"
+@model Velex.Pages.Discipline.IndexModel
+
+<div class="row">
+    <div class="col-xl-12">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h4 class="card-title">Disciplines</h4>
+                <a href="/discipline/create" class="btn btn-sm btn-primary">Add Discipline</a>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th class="text-end">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var d in Model.Items)
+                            {
+                                <tr>
+                                    <td>@d.Name</td>
+                                    <td class="text-end">
+                                        <a class="btn btn-sm btn-outline-primary" href="/discipline/edit/@d.Id">Edit</a>
+                                        <form method="post" asp-page-handler="Delete" asp-route-id="@d.Id" class="d-inline">
+                                            <button type="submit"
+                                                class="btn btn-sm btn-outline-danger btn-delete">Delete</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    (() => {
+        document.querySelectorAll(".btn-delete").forEach(btn => {
+            btn.addEventListener("click", function (e) {
+                e.preventDefault();
+                const form = this.closest("form");
+
+                Swal.fire({
+                    title: "Yakin hapus Discipline?",
+                    text: "Discipline yang dihapus tidak bisa dikembalikan.",
+                    icon: "warning",
+                    showCancelButton: true,
+                    confirmButtonText: "Ya, hapus!",
+                    cancelButtonText: "Batal"
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        this.disabled = true;
+                        this.innerHTML = '<span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>Deleting...';
+                        form.submit();
+                    }
+                });
+            });
+        });
+    })();
+</script>

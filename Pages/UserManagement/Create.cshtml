@@ -1,0 +1,63 @@
+@page "/user-management/create"
+@model Velex.Pages.UserManagement.CreateModel
+
+<div class="row">
+    <div class="col-xl-12">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="card-title">Create User</h4>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    <div class="mb-3">
+                        <label class="form-label">Name</label>
+                        <input asp-for="Item.Name" class="form-control" />
+                        <span asp-validation-for="Item.Name" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input asp-for="Item.Email" class="form-control" />
+                        <span asp-validation-for="Item.Email" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Password</label>
+                        <input asp-for="Password" type="password" class="form-control" />
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Role</label>
+                        <select asp-for="Item.Role" asp-items="Model.RoleOptions" class="form-select"></select>
+                        <span asp-validation-for="Item.Role" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Maintenance Area</label>
+                        <select asp-for="Item.MaintenanceAreaId" asp-items="Model.MaintenanceAreaOptions" class="form-select">
+                            <option value="">-- Select --</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Discipline</label>
+                        <select asp-for="Item.DisciplineId" asp-items="Model.DisciplineOptions" class="form-select"></select>
+                    </div>
+                    <div class="mb-3 form-check">
+                        <input asp-for="Item.Status" class="form-check-input" />
+                        <label class="form-check-label" for="Item_Status">Active</label>
+                    </div>
+                    <button type="submit" class="btn btn-primary" id="btnSaveCreate">Save</button>
+                    <a href="@Url.Page("/user-management")" class="btn btn-outline-secondary">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    (() => {
+        const form = document.querySelector('form[method="post"]');
+        const btn = document.getElementById('btnSaveCreate');
+        form?.addEventListener('submit', () => {
+            if (!btn) return;
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>Saving...';
+        });
+    })();
+</script>

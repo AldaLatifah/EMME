@@ -1,0 +1,39 @@
+@page "/maintenance-area/edit/{id:int}"
+@model Velex.Pages.MaintenanceArea.EditModel
+
+<div class="row">
+    <div class="col-xl-12">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="card-title">Edit Maintenance Area</h4>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    <div class="mb-3">
+                        <label class="form-label">Name</label>
+                        <input asp-for="Item.Name" class="form-control" />
+                        <span asp-validation-for="Item.Name" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Unit Areas</label>
+                        <select asp-for="SelectedUnitAreaIds" asp-items="Model.UnitAreaOptions" multiple class="form-select" data-choices data-choices-multiple-remove data-choices-search-true></select>
+                        <span asp-validation-for="SelectedUnitAreaIds" class="text-danger"></span>
+                    </div>
+                    <button type="submit" class="btn btn-primary" id="btnSaveMaintEdit">Save</button>
+                    <a href="/maintenance-area" class="btn btn-outline-secondary">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    (() => {
+        const form = document.querySelector('form[method="post"]');
+        const btn = document.getElementById('btnSaveMaintEdit');
+        form?.addEventListener('submit', () => {
+            if (!btn) return;
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>Saving...';
+        });
+    })();
+</script>

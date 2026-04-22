@@ -1,0 +1,418 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\mk.alda.latifah\\Downloads\\emme-main\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{88D413E9-3FEB-BEE9-393B-B57E98E87E8B}|Velex.csproj|c:\\users\\mk.alda.latifah\\downloads\\emme-main\\wwwroot\\js\\pages\\user-management.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{88D413E9-3FEB-BEE9-393B-B57E98E87E8B}|Velex.csproj|solutionrelative:wwwroot\\js\\pages\\user-management.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88D413E9-3FEB-BEE9-393B-B57E98E87E8B}|Velex.csproj|c:\\users\\mk.alda.latifah\\downloads\\emme-main\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{88D413E9-3FEB-BEE9-393B-B57E98E87E8B}|Velex.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88D413E9-3FEB-BEE9-393B-B57E98E87E8B}|Velex.csproj|c:\\users\\mk.alda.latifah\\downloads\\emme-main\\wwwroot\\js\\pages\\monitoring.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{88D413E9-3FEB-BEE9-393B-B57E98E87E8B}|Velex.csproj|solutionrelative:wwwroot\\js\\pages\\monitoring.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88D413E9-3FEB-BEE9-393B-B57E98E87E8B}|Velex.csproj|c:\\users\\mk.alda.latifah\\downloads\\emme-main\\wwwroot\\js\\pages\\mapping.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{88D413E9-3FEB-BEE9-393B-B57E98E87E8B}|Velex.csproj|solutionrelative:wwwroot\\js\\pages\\mapping.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88D413E9-3FEB-BEE9-393B-B57E98E87E8B}|Velex.csproj|c:\\users\\mk.alda.latifah\\downloads\\emme-main\\wwwroot\\js\\pages\\dashboard.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{88D413E9-3FEB-BEE9-393B-B57E98E87E8B}|Velex.csproj|solutionrelative:wwwroot\\js\\pages\\dashboard.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88D413E9-3FEB-BEE9-393B-B57E98E87E8B}|Velex.csproj|c:\\users\\mk.alda.latifah\\downloads\\emme-main\\wwwroot\\js\\pages\\equipment.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{88D413E9-3FEB-BEE9-393B-B57E98E87E8B}|Velex.csproj|solutionrelative:wwwroot\\js\\pages\\equipment.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88D413E9-3FEB-BEE9-393B-B57E98E87E8B}|Velex.csproj|c:\\users\\mk.alda.latifah\\downloads\\emme-main\\wwwroot\\js\\pages\\action-required.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{88D413E9-3FEB-BEE9-393B-B57E98E87E8B}|Velex.csproj|solutionrelative:wwwroot\\js\\pages\\action-required.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88D413E9-3FEB-BEE9-393B-B57E98E87E8B}|Velex.csproj|c:\\users\\mk.alda.latifah\\downloads\\emme-main\\wwwroot\\js\\app.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{88D413E9-3FEB-BEE9-393B-B57E98E87E8B}|Velex.csproj|solutionrelative:wwwroot\\js\\app.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88D413E9-3FEB-BEE9-393B-B57E98E87E8B}|Velex.csproj|c:\\users\\mk.alda.latifah\\downloads\\emme-main\\wwwroot\\js\\config.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{88D413E9-3FEB-BEE9-393B-B57E98E87E8B}|Velex.csproj|solutionrelative:wwwroot\\js\\config.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88D413E9-3FEB-BEE9-393B-B57E98E87E8B}|Velex.csproj|c:\\users\\mk.alda.latifah\\downloads\\emme-main\\pages\\shared\\_baselayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{88D413E9-3FEB-BEE9-393B-B57E98E87E8B}|Velex.csproj|solutionrelative:pages\\shared\\_baselayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88D413E9-3FEB-BEE9-393B-B57E98E87E8B}|Velex.csproj|c:\\users\\mk.alda.latifah\\downloads\\emme-main\\pages\\shared\\partials\\_titlemeta.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{88D413E9-3FEB-BEE9-393B-B57E98E87E8B}|Velex.csproj|solutionrelative:pages\\shared\\partials\\_titlemeta.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88D413E9-3FEB-BEE9-393B-B57E98E87E8B}|Velex.csproj|c:\\users\\mk.alda.latifah\\downloads\\emme-main\\pages\\usermanagement\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{88D413E9-3FEB-BEE9-393B-B57E98E87E8B}|Velex.csproj|solutionrelative:pages\\usermanagement\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88D413E9-3FEB-BEE9-393B-B57E98E87E8B}|Velex.csproj|c:\\users\\mk.alda.latifah\\downloads\\emme-main\\pages\\usermanagement\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{88D413E9-3FEB-BEE9-393B-B57E98E87E8B}|Velex.csproj|solutionrelative:pages\\usermanagement\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88D413E9-3FEB-BEE9-393B-B57E98E87E8B}|Velex.csproj|c:\\users\\mk.alda.latifah\\downloads\\emme-main\\pages\\usermanagement\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{88D413E9-3FEB-BEE9-393B-B57E98E87E8B}|Velex.csproj|solutionrelative:pages\\usermanagement\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88D413E9-3FEB-BEE9-393B-B57E98E87E8B}|Velex.csproj|c:\\users\\mk.alda.latifah\\downloads\\emme-main\\pages\\shared\\partials\\_footer.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{88D413E9-3FEB-BEE9-393B-B57E98E87E8B}|Velex.csproj|solutionrelative:pages\\shared\\partials\\_footer.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88D413E9-3FEB-BEE9-393B-B57E98E87E8B}|Velex.csproj|c:\\users\\mk.alda.latifah\\downloads\\emme-main\\pages\\shared\\partials\\_mainnav.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{88D413E9-3FEB-BEE9-393B-B57E98E87E8B}|Velex.csproj|solutionrelative:pages\\shared\\partials\\_mainnav.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88D413E9-3FEB-BEE9-393B-B57E98E87E8B}|Velex.csproj|c:\\users\\mk.alda.latifah\\downloads\\emme-main\\wwwroot\\js\\pages\\widgets.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{88D413E9-3FEB-BEE9-393B-B57E98E87E8B}|Velex.csproj|solutionrelative:wwwroot\\js\\pages\\widgets.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88D413E9-3FEB-BEE9-393B-B57E98E87E8B}|Velex.csproj|c:\\users\\mk.alda.latifah\\downloads\\emme-main\\pages\\equipment\\mapping.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{88D413E9-3FEB-BEE9-393B-B57E98E87E8B}|Velex.csproj|solutionrelative:pages\\equipment\\mapping.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88D413E9-3FEB-BEE9-393B-B57E98E87E8B}|Velex.csproj|c:\\users\\mk.alda.latifah\\downloads\\emme-main\\pages\\equipment\\mapping.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{88D413E9-3FEB-BEE9-393B-B57E98E87E8B}|Velex.csproj|solutionrelative:pages\\equipment\\mapping.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88D413E9-3FEB-BEE9-393B-B57E98E87E8B}|Velex.csproj|c:\\users\\mk.alda.latifah\\downloads\\emme-main\\pages\\auth\\signup.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{88D413E9-3FEB-BEE9-393B-B57E98E87E8B}|Velex.csproj|solutionrelative:pages\\auth\\signup.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88D413E9-3FEB-BEE9-393B-B57E98E87E8B}|Velex.csproj|c:\\users\\mk.alda.latifah\\downloads\\emme-main\\pages\\auth\\signin.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{88D413E9-3FEB-BEE9-393B-B57E98E87E8B}|Velex.csproj|solutionrelative:pages\\auth\\signin.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88D413E9-3FEB-BEE9-393B-B57E98E87E8B}|Velex.csproj|c:\\users\\mk.alda.latifah\\downloads\\emme-main\\data\\adminuserseeder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{88D413E9-3FEB-BEE9-393B-B57E98E87E8B}|Velex.csproj|solutionrelative:data\\adminuserseeder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88D413E9-3FEB-BEE9-393B-B57E98E87E8B}|Velex.csproj|c:\\users\\mk.alda.latifah\\downloads\\emme-main\\pages\\pages\\comingsoon.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{88D413E9-3FEB-BEE9-393B-B57E98E87E8B}|Velex.csproj|solutionrelative:pages\\pages\\comingsoon.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88D413E9-3FEB-BEE9-393B-B57E98E87E8B}|Velex.csproj|c:\\users\\mk.alda.latifah\\downloads\\emme-main\\pages\\ecommerce\\productadd.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{88D413E9-3FEB-BEE9-393B-B57E98E87E8B}|Velex.csproj|solutionrelative:pages\\ecommerce\\productadd.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 3,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "user-management.js",
+              "DocumentMoniker": "C:\\Users\\mk.alda.latifah\\Downloads\\emme-main\\wwwroot\\js\\pages\\user-management.js",
+              "RelativeDocumentMoniker": "wwwroot\\js\\pages\\user-management.js",
+              "ToolTip": "C:\\Users\\mk.alda.latifah\\Downloads\\emme-main\\wwwroot\\js\\pages\\user-management.js",
+              "RelativeToolTip": "wwwroot\\js\\pages\\user-management.js",
+              "ViewState": "AgIAACoAAAAAAAAAAAAAAAYAAAAXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-04-20T06:03:20.577Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "dashboard.js",
+              "DocumentMoniker": "C:\\Users\\mk.alda.latifah\\Downloads\\emme-main\\wwwroot\\js\\pages\\dashboard.js",
+              "RelativeDocumentMoniker": "wwwroot\\js\\pages\\dashboard.js",
+              "ToolTip": "C:\\Users\\mk.alda.latifah\\Downloads\\emme-main\\wwwroot\\js\\pages\\dashboard.js",
+              "RelativeToolTip": "wwwroot\\js\\pages\\dashboard.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAqwBoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-04-20T06:01:42.742Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "_TitleMeta.cshtml",
+              "DocumentMoniker": "C:\\Users\\mk.alda.latifah\\Downloads\\emme-main\\Pages\\Shared\\Partials\\_TitleMeta.cshtml",
+              "RelativeDocumentMoniker": "Pages\\Shared\\Partials\\_TitleMeta.cshtml",
+              "ToolTip": "C:\\Users\\mk.alda.latifah\\Downloads\\emme-main\\Pages\\Shared\\Partials\\_TitleMeta.cshtml",
+              "RelativeToolTip": "Pages\\Shared\\Partials\\_TitleMeta.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAA3AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-20T05:51:23.228Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "_BaseLayout.cshtml",
+              "DocumentMoniker": "C:\\Users\\mk.alda.latifah\\Downloads\\emme-main\\Pages\\Shared\\_BaseLayout.cshtml",
+              "RelativeDocumentMoniker": "Pages\\Shared\\_BaseLayout.cshtml",
+              "ToolTip": "C:\\Users\\mk.alda.latifah\\Downloads\\emme-main\\Pages\\Shared\\_BaseLayout.cshtml",
+              "RelativeToolTip": "Pages\\Shared\\_BaseLayout.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAABJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-20T05:45:57.55Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "equipment.js",
+              "DocumentMoniker": "C:\\Users\\mk.alda.latifah\\Downloads\\emme-main\\wwwroot\\js\\pages\\equipment.js",
+              "RelativeDocumentMoniker": "wwwroot\\js\\pages\\equipment.js",
+              "ToolTip": "C:\\Users\\mk.alda.latifah\\Downloads\\emme-main\\wwwroot\\js\\pages\\equipment.js",
+              "RelativeToolTip": "wwwroot\\js\\pages\\equipment.js",
+              "ViewState": "AgIAAFwHAAAAAAAAAAAAAKgHAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-04-20T05:39:59.316Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "config.js",
+              "DocumentMoniker": "C:\\Users\\mk.alda.latifah\\Downloads\\emme-main\\wwwroot\\js\\config.js",
+              "RelativeDocumentMoniker": "wwwroot\\js\\config.js",
+              "ToolTip": "C:\\Users\\mk.alda.latifah\\Downloads\\emme-main\\wwwroot\\js\\config.js",
+              "RelativeToolTip": "wwwroot\\js\\config.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABwAAABLAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-04-20T05:35:00.44Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "action-required.js",
+              "DocumentMoniker": "C:\\Users\\mk.alda.latifah\\Downloads\\emme-main\\wwwroot\\js\\pages\\action-required.js",
+              "RelativeDocumentMoniker": "wwwroot\\js\\pages\\action-required.js",
+              "ToolTip": "C:\\Users\\mk.alda.latifah\\Downloads\\emme-main\\wwwroot\\js\\pages\\action-required.js",
+              "RelativeToolTip": "wwwroot\\js\\pages\\action-required.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-04-20T03:34:28.631Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "app.js",
+              "DocumentMoniker": "C:\\Users\\mk.alda.latifah\\Downloads\\emme-main\\wwwroot\\js\\app.js",
+              "RelativeDocumentMoniker": "wwwroot\\js\\app.js",
+              "ToolTip": "C:\\Users\\mk.alda.latifah\\Downloads\\emme-main\\wwwroot\\js\\app.js",
+              "RelativeToolTip": "wwwroot\\js\\app.js",
+              "ViewState": "AgIAAC0DAAAAAAAAAAAhwDoDAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-04-20T03:34:20.921Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "_Footer.cshtml",
+              "DocumentMoniker": "C:\\Users\\mk.alda.latifah\\Downloads\\emme-main\\Pages\\Shared\\Partials\\_Footer.cshtml",
+              "RelativeDocumentMoniker": "Pages\\Shared\\Partials\\_Footer.cshtml",
+              "ToolTip": "C:\\Users\\mk.alda.latifah\\Downloads\\emme-main\\Pages\\Shared\\Partials\\_Footer.cshtml",
+              "RelativeToolTip": "Pages\\Shared\\Partials\\_Footer.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-20T05:45:17.698Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\mk.alda.latifah\\Downloads\\emme-main\\appsettings.json",
+              "RelativeDocumentMoniker": "appsettings.json",
+              "ToolTip": "C:\\Users\\mk.alda.latifah\\Downloads\\emme-main\\appsettings.json",
+              "RelativeToolTip": "appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-04-20T03:11:17.962Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "monitoring.js",
+              "DocumentMoniker": "C:\\Users\\mk.alda.latifah\\Downloads\\emme-main\\wwwroot\\js\\pages\\monitoring.js",
+              "RelativeDocumentMoniker": "wwwroot\\js\\pages\\monitoring.js",
+              "ToolTip": "C:\\Users\\mk.alda.latifah\\Downloads\\emme-main\\wwwroot\\js\\pages\\monitoring.js",
+              "RelativeToolTip": "wwwroot\\js\\pages\\monitoring.js",
+              "ViewState": "AgIAAHwAAAAAAAAAAIAwwJEAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-04-20T06:02:40.675Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "_MainNav.cshtml",
+              "DocumentMoniker": "C:\\Users\\mk.alda.latifah\\Downloads\\emme-main\\Pages\\Shared\\Partials\\_MainNav.cshtml",
+              "RelativeDocumentMoniker": "Pages\\Shared\\Partials\\_MainNav.cshtml",
+              "ToolTip": "C:\\Users\\mk.alda.latifah\\Downloads\\emme-main\\Pages\\Shared\\Partials\\_MainNav.cshtml",
+              "RelativeToolTip": "Pages\\Shared\\Partials\\_MainNav.cshtml",
+              "ViewState": "AgIAAHAAAAAAAAAAAAAUwIkAAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-20T03:11:10.415Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "mapping.js",
+              "DocumentMoniker": "C:\\Users\\mk.alda.latifah\\Downloads\\emme-main\\wwwroot\\js\\pages\\mapping.js",
+              "RelativeDocumentMoniker": "wwwroot\\js\\pages\\mapping.js",
+              "ToolTip": "C:\\Users\\mk.alda.latifah\\Downloads\\emme-main\\wwwroot\\js\\pages\\mapping.js",
+              "RelativeToolTip": "wwwroot\\js\\pages\\mapping.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABsAAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-04-20T03:33:30.006Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "widgets.js",
+              "DocumentMoniker": "C:\\Users\\mk.alda.latifah\\Downloads\\emme-main\\wwwroot\\js\\pages\\widgets.js",
+              "RelativeDocumentMoniker": "wwwroot\\js\\pages\\widgets.js",
+              "ToolTip": "C:\\Users\\mk.alda.latifah\\Downloads\\emme-main\\wwwroot\\js\\pages\\widgets.js",
+              "RelativeToolTip": "wwwroot\\js\\pages\\widgets.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-04-20T03:34:23.403Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "C:\\Users\\mk.alda.latifah\\Downloads\\emme-main\\Pages\\UserManagement\\Edit.cshtml",
+              "RelativeDocumentMoniker": "Pages\\UserManagement\\Edit.cshtml",
+              "ToolTip": "C:\\Users\\mk.alda.latifah\\Downloads\\emme-main\\Pages\\UserManagement\\Edit.cshtml",
+              "RelativeToolTip": "Pages\\UserManagement\\Edit.cshtml",
+              "ViewState": "AgIAACcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-20T03:28:09.388Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\mk.alda.latifah\\Downloads\\emme-main\\Pages\\UserManagement\\Index.cshtml",
+              "RelativeDocumentMoniker": "Pages\\UserManagement\\Index.cshtml",
+              "ToolTip": "C:\\Users\\mk.alda.latifah\\Downloads\\emme-main\\Pages\\UserManagement\\Index.cshtml",
+              "RelativeToolTip": "Pages\\UserManagement\\Index.cshtml",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-20T03:28:05.353Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\mk.alda.latifah\\Downloads\\emme-main\\Pages\\UserManagement\\Create.cshtml",
+              "RelativeDocumentMoniker": "Pages\\UserManagement\\Create.cshtml",
+              "ToolTip": "C:\\Users\\mk.alda.latifah\\Downloads\\emme-main\\Pages\\UserManagement\\Create.cshtml",
+              "RelativeToolTip": "Pages\\UserManagement\\Create.cshtml",
+              "ViewState": "AgIAACoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-20T03:27:59.466Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "Signup.cshtml",
+              "DocumentMoniker": "C:\\Users\\mk.alda.latifah\\Downloads\\emme-main\\Pages\\Auth\\Signup.cshtml",
+              "RelativeDocumentMoniker": "Pages\\Auth\\Signup.cshtml",
+              "ToolTip": "C:\\Users\\mk.alda.latifah\\Downloads\\emme-main\\Pages\\Auth\\Signup.cshtml",
+              "RelativeToolTip": "Pages\\Auth\\Signup.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-20T03:27:47.359Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "Signin.cshtml",
+              "DocumentMoniker": "C:\\Users\\mk.alda.latifah\\Downloads\\emme-main\\Pages\\Auth\\Signin.cshtml",
+              "RelativeDocumentMoniker": "Pages\\Auth\\Signin.cshtml",
+              "ToolTip": "C:\\Users\\mk.alda.latifah\\Downloads\\emme-main\\Pages\\Auth\\Signin.cshtml",
+              "RelativeToolTip": "Pages\\Auth\\Signin.cshtml",
+              "ViewState": "AgIAADwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-20T03:27:44.402Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "Mapping.cshtml",
+              "DocumentMoniker": "C:\\Users\\mk.alda.latifah\\Downloads\\emme-main\\Pages\\Equipment\\Mapping.cshtml",
+              "RelativeDocumentMoniker": "Pages\\Equipment\\Mapping.cshtml",
+              "ToolTip": "C:\\Users\\mk.alda.latifah\\Downloads\\emme-main\\Pages\\Equipment\\Mapping.cshtml",
+              "RelativeToolTip": "Pages\\Equipment\\Mapping.cshtml",
+              "ViewState": "AgIAADwAAAAAAAAAAAAAADUAAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-20T03:14:44.235Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "Mapping.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\mk.alda.latifah\\Downloads\\emme-main\\Pages\\Equipment\\Mapping.cshtml.cs",
+              "RelativeDocumentMoniker": "Pages\\Equipment\\Mapping.cshtml.cs",
+              "ToolTip": "C:\\Users\\mk.alda.latifah\\Downloads\\emme-main\\Pages\\Equipment\\Mapping.cshtml.cs",
+              "RelativeToolTip": "Pages\\Equipment\\Mapping.cshtml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAOIAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-20T03:14:52.116Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "AdminUserSeeder.cs",
+              "DocumentMoniker": "C:\\Users\\mk.alda.latifah\\Downloads\\emme-main\\Data\\AdminUserSeeder.cs",
+              "RelativeDocumentMoniker": "Data\\AdminUserSeeder.cs",
+              "ToolTip": "C:\\Users\\mk.alda.latifah\\Downloads\\emme-main\\Data\\AdminUserSeeder.cs",
+              "RelativeToolTip": "Data\\AdminUserSeeder.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-20T03:22:07.046Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "Comingsoon.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\mk.alda.latifah\\Downloads\\emme-main\\Pages\\Pages\\Comingsoon.cshtml.cs",
+              "RelativeDocumentMoniker": "Pages\\Pages\\Comingsoon.cshtml.cs",
+              "ToolTip": "C:\\Users\\mk.alda.latifah\\Downloads\\emme-main\\Pages\\Pages\\Comingsoon.cshtml.cs",
+              "RelativeToolTip": "Pages\\Pages\\Comingsoon.cshtml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-20T03:10:58.112Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "ProductAdd.cshtml",
+              "DocumentMoniker": "C:\\Users\\mk.alda.latifah\\Downloads\\emme-main\\Pages\\ECommerce\\ProductAdd.cshtml",
+              "RelativeDocumentMoniker": "Pages\\ECommerce\\ProductAdd.cshtml",
+              "ToolTip": "C:\\Users\\mk.alda.latifah\\Downloads\\emme-main\\Pages\\ECommerce\\ProductAdd.cshtml",
+              "RelativeToolTip": "Pages\\ECommerce\\ProductAdd.cshtml",
+              "ViewState": "AgIAAIcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-20T03:09:12.169Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

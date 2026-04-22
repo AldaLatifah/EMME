@@ -1,0 +1,171 @@
+.monitoring-wrapper {
+    transition: all .3s ease;
+}
+
+.monitoring-wrapper.shrink {
+    width: calc(100% - 340px);
+}
+
+.activity-canvas, .issue-canvas, .repair-canvas, .gi-canvas {
+    width: 340px !important;
+    top: 70px !important;
+}
+
+.offcanvas-backdrop.show {
+    opacity: 0;
+    width: 0;
+}
+
+.monitoring-wrapper {
+    transition: width .35s cubic-bezier(.4, 0, .2, 1);
+}
+
+.activity-canvas .card-body,
+.issue-canvas.card-body,
+.repair-canvas .card-body,
+.gi-canvas .card-body {
+    overflow-y: auto;
+    max-height: calc(100vh - 70px);
+}
+
+#monitoring-table>tbody>tr:hover,
+#activity-table>tbody>tr:hover, #repair-table>tbody>tr:hover{
+    cursor: pointer;
+}
+
+#monitoring-table thead,
+#activity-table thead, #issue-table thead, #repair-table thead{
+    background-color: #F5F5F5 !important;
+    color: #000;
+}
+
+#monitoring-table tbody tr td,
+#activity-table tbody tr td, #issue-table tbody tr td, #repair-table tbody tr td{
+    border-bottom: 1px solid #F5F5F5 !important;
+}
+
+#monitoring-table tbody tr td,
+#activity-table tbody tr td, #issue-table tbody tr td, #repair-table tbody tr td{
+    border-bottom: 1px solid #F5F5F5 !important;
+}
+
+.table>:not(caption)>*>* {
+    padding: .855rem 1.35rem !important; 
+}
+
+.view-mode {
+    cursor: pointer;
+    transition: background-color .15s ease;
+}
+
+.view-mode:hover {
+    background-color: var(--bs-light);
+}
+
+#gi-view {
+    cursor: pointer;
+    font-size: 1.1em !important;
+    vertical-align: bottom;
+}
+
+#gi-view:hover {
+    transform: scale(1.075);
+    color: #017ccc;
+}
+
+label.bi-title {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+label.bi-value {
+    font-size: 14px;
+    font-weight: 300;
+}
+
+.info-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    margin-left: 6px;
+    border-radius: 50%;
+    background-color: #94989e;
+    color: #fff;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.info-badge:hover {
+    background-color: #5f6062;
+}
+
+.info-badge i {
+    font-size: 12px;
+}
+
+.skeleton {
+    display: inline-block;
+    height: 1.5em;
+    background-color: #e0e0e0;
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+}
+
+.skeleton::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -150px;
+    width: 150px;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    animation: shimmer 1.2s infinite;
+}
+
+.skeleton-circle {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: #e0e0e0;
+    position: relative;
+    overflow: hidden;
+}
+
+.skeleton-circle::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -150px;
+    width: 150px;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    animation: shimmer 1.2s infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(150px);
+    }
+}
+
+.spin {
+    animation: spin 1.5s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}

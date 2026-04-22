@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+
+@using Velex.Helpers
+@{
+  var html_attributes = ViewBag.HTMLAttributes != null ? ViewBag.HTMLAttributes : "";
+
+}
+
+<html lang="en" @html_attributes>
+
+<head>
+  @await Html.PartialAsync("~/Pages/Shared/Partials/_TitleMeta.cshtml")
+  @RenderSection("styles", false)
+  @await Html.PartialAsync("~/Pages/Shared/Partials/_HeadCSS.cshtml")
+</head>
+
+<body>
+
+  <div class="wrapper">
+    @await Html.PartialAsync("~/Pages/Shared/Partials/_Topbar.cshtml")
+    @await Html.PartialAsync("~/Pages/Shared/Partials/_MainNav.cshtml")
+
+    <div class="page-content">
+
+      <div class="container-xxl pt-2">
+        @RenderBody()
+      </div>
+
+      @await Html.PartialAsync("~/Pages/Shared/Partials/_Footer.cshtml")
+
+    </div>
+  </div>
+
+  @await Html.PartialAsync("~/Pages/Shared/Partials/_ThemeCustomizer.cshtml")
+  @await Html.PartialAsync("~/Pages/Shared/Partials/_VendorScripts.cshtml")
+  @RenderSection("scripts", required: false)
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      window.actionCounter = new ActionCounter();
+    });
+  </script>
+</body>
+
+</html>

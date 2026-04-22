@@ -1,0 +1,116 @@
+<div class="offcanvas offcanvas-end border-0 repair-canvas" tabindex="-1" id="rightbar-offcanvas" data-bs-scroll="true">
+    <div class="card h-100 rounded-0">
+        <div class="card-header bg-white py-3 border-bottom-0 position-relative">
+            <h5 class="fw-bold mb-0 pe-5" id="offcanvas-title-repair">Repair Activity</h5>
+            <button type="button" class="btn-close position-absolute top-50 end-0 translate-middle-y me-2"
+                data-bs-dismiss="offcanvas"></button>
+        </div>
+
+        <div class="card-body pt-0 small">
+            <div id="formRepair" data-repair="0">
+                <div class="container">
+                    <div class="form-group mb-3 editable-field">
+                        <label class="form-label text-muted small mb-1">Title</label>
+                        <div class="view-mode d-flex justify-content-between px-2 py-1 rounded">
+                            <span class="view-text fst-italic view-title text-muted">
+                                Write the title here...
+                            </span>
+                            <i class="bx bx-pencil text-warning fs-4 cursor-pointer edit-action"></i>
+                        </div>
+                        <div class="edit-mode d-none">
+                            <input name="Title" class="form-control form-control-sm action-input" placeholder="Write the title here..." />
+
+                            <div class="row mt-2">
+                                <div class="col">
+                                    <button type="button"
+                                            class="btn btn-xs btn-outline-secondary w-100 btn-cancel">
+                                        <i class="bx bx-x"></i> Cancel
+                                    </button>
+                                </div>
+                                <div class="col">
+                                    <button type="button"
+                                            class="btn btn-xs btn-secondary text-white w-100 btn-save">
+                                        <i class="bx bx-save"></i> Save
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group row mb-2">
+                        <div id="installment-container"></div>
+                    </div>
+
+                    <div class="form-group mb-3 editable-field">
+                        <label class="form-label text-muted small mb-1">Notes</label>
+
+                        <div class="view-mode d-flex justify-content-between px-2 py-1 rounded">
+                            <span class="view-text view-notes fst-italic text-muted">
+                                Write the notes here...
+                            </span>
+                            <i class="bx bx-pencil text-warning fs-4 cursor-pointer edit-action"></i>
+                        </div>
+
+                        <div class="edit-mode d-none">
+                            <textarea name="Notes" class="form-control form-control-sm action-input" rows="4" placeholder="Write the notes here..."></textarea>
+                            <div class="row mt-2">
+                                <div class="col">
+                                    <button type="button"
+                                            class="btn btn-xs btn-outline-secondary w-100 btn-cancel">
+                                        <i class="bx bx-x"></i> Cancel
+                                    </button>
+                                </div>
+                                <div class="col">
+                                    <button type="button"
+                                            class="btn btn-xs btn-secondary text-white w-100 btn-save">
+                                        <i class="bx bx-save"></i> Save
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label class="form-label text-muted small mb-1 d-flex align-items-center gap-1">
+                            Attachments
+                            <i class="bx bx-help-circle text-secondary"
+                                tabindex="0"
+                                data-bs-toggle="popover"
+                                data-bs-trigger="hover focus"
+                                data-bs-placement="right"
+                                data-bs-html="true"
+                                data-bs-content="<strong>Allowed formats:</strong><br>PDF, Word, Excel, and images (JPG/PNG)<br><strong>Maximum size:</strong><br>5MB per file.<br><strong>Maximum upload:</strong><br>2 files."
+                                style="cursor: pointer;"
+                            ></i>
+                        </label>
+                        <div class="form-group">
+                            <input
+                                type="file"
+                                class="d-none"
+                                name="repair_attachment"
+                                id="repair-attachment"
+                                accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png"
+                                multiple
+                            />
+                            <button
+                                type="button"
+                                id="btn-repair-attachment"
+                                class="btn btn-sm btn-outline-secondary w-100"
+                            >
+                            Choose files
+                            </button>
+                        </div>
+                        <div id="repair-attachment-info" class="d-flex flex-column gap-1 mt-2 invisible"></div>
+                    </div>
+                    
+                    <div class="form-group row mt-4 border-top pt-3">
+                        <h5 class="fw-bold">Log</h5>
+                        <div id="section-log-repair"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+

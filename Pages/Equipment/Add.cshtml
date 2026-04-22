@@ -1,0 +1,799 @@
+@page "/equipment/add"
+@using Velex.Helpers
+@model Velex.Pages.Equipment.AddModel
+@{
+    var user = SessionHelper.GetUserSession(HttpContext);
+    ViewBag.Title = "";
+}
+
+<style>
+
+    .choices__list--dropdown,
+    .choices__list[aria-expanded] {
+        z-index: 1052 !important;
+    }
+
+    .table-responsive {
+        overflow: visible !important;
+        position: relative;
+    }
+
+    .choices__list--dropdown .is-active {
+        position: absolute !important;
+        z-index: 1052 !important;
+    }
+    
+    .dropzone-box {
+        background-color: #E8F0F9;
+        border: 2px dashed #a4c9f4;
+        padding: 40px;
+        text-align: center;
+        cursor: pointer;
+        border-radius: 10px;
+        transition: 0.3s;
+    }
+
+    .dropzone-box:hover {
+        background: #f2fff7;
+    }
+
+    .excel-icon-wrapper {
+        position: relative;
+        display: inline-block;
+    }
+
+    .excel-icon {
+        font-size: 80px;
+        color: #1D6F42;
+    }
+
+    .excel-label {
+        position: absolute;
+        bottom: -15px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-weight: bold;
+        color: #1D6F42;
+        font-size: 14px;
+    }
+
+    .choose-file-text {
+        color: #007bff;
+        cursor: pointer;
+    }
+
+    .file-name {
+        margin-top: 10px;
+        font-size: 14px;
+        color: #444;
+    }
+
+    .choices__list--dropdown .choices__item--selectable, .choices__list[aria-expanded] .choices__item--selectable {
+        padding-right: 10px !important;
+    }
+
+    .choice-bullet {
+        display: inline-block;
+        width: 0.6rem;
+        height: 0.6rem;
+        margin-right: 0.5rem;
+        border-radius: 50%;
+        vertical-align: middle;
+    }
+
+</style>
+
+<div class="row">
+    <div class="col-xl-12 d-flex justify-content-between align-items-center mb-1">
+        <h4 class="mb-0">Add Equipment (@(user?.Discipline?.Name ?? ""))</h4>
+        <button class="btn btn-soft-secondary" data-bs-toggle="modal" data-bs-target="#importModal">
+            <i class="bx bx-upload"></i> Import Data
+        </button>
+    </div>
+
+    <form id="equipmentForm" method="post">
+        <div class="col-xl-12">
+            <div class="card shadow-sm">
+                <div class="card-header d-flex justify-content-between align-items-center"></div>
+                <div class="card-body p-0 m-0 table-responsive">
+                    <table class="table table-borderless align-middle mb-0" id="equipmentTable">
+                        <thead class="table-light">
+                            <tr>
+                                <th style="width: 15%;">Unit Area</th>
+                                <th style="width: 30%;">Equipment Type</th>
+                                <th style="width: 15%;">Tag No</th>
+                                <th style="width: 20%;">Description</th>
+                                <th style="width: 15%;">Critical Rating</th>
+                                <th>#</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rows"></tbody>
+                    </table>
+                    <div class="d-flex justify-content-center p-3">
+                        <button type="button" id="addRow" class="btn btn-soft-secondary"><i
+                                class="bx bx-plus-circle"></i> Add More</button>
+                    </div>
+                </div>
+                <div class="card-footer d-flex justify-content-end gap-2">
+                    <a asp-page="/Equipment/Mapping" class="btn btn-soft-secondary">Cancel</a>
+                    <button type="submit" class="btn btn-secondary">Submit</button>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+<div class="modal fade" id="importModal" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-md">
+        <div class="modal-content">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title">Import Excel</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form method="post" enctype="multipart/form-data" asp-page-handler="Import" id="importForm">
+                <div class="modal-body">
+                    <div id="dropzone" class="dropzone-box">
+                        <div class="excel-icon-wrapper">
+                            <i class='bx bx-file excel-icon'></i>
+                            <span class="excel-label">XLS</span>
+                        </div>
+
+                        <p class="mb-1 mt-3">
+                            Drag or Drop file here or
+                            <span class="choose-file-text">Choose File</span>
+                        </p>
+
+                        <input type="file" name="ImportFile" id="fileInput" accept=".xlsx,.xls" hidden>
+                        <p id="fileName" class="file-name"></p>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center mb-2 mt-1">
+                        <div>Supported formats: XLS, XLSX, CSV</div>
+                        <div>Maximum Size: 15 MB</div>
+                    </div>
+                    <div class="alert alert-default bg-light d-flex justify-content-between align-items-center"
+                        role="alert">
+                        <div>
+                            <h4 class="fw-500">File Template</h4>
+                            <span class="text-small text-muted">You can download the attached example and use them as a
+                                starting point for your file.</span>
+                        </div>
+
+                        <button id="btnDownload" class="btn btn-soft-secondary mb-3">
+                            <i class="bi bi-download"></i> Download
+                        </button>
+                    </div>
+                </div>
+                <div class="modal-footer border-0 pt-0">
+                    <button type="button" class="btn btn-soft-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-secondary">Process</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/vendor/xlsx/xlsx.full.min.js" defer asp-append-version="true"></script>
+    <script>
+        let rowIndex = 0;
+        const criticalOptions = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.CriticalRatingOptions.Select(cr => new { Value = cr.Value, Text = cr.Text })));
+
+        function whenChoicesReady() {
+            return new Promise(resolve => {
+                if (window.Choices) return resolve();
+                const id = setInterval(() => {
+                    if (window.Choices) { clearInterval(id); resolve(); }
+                }, 50);
+            });
+        }
+
+        async function populateSelect(select, url) {
+            const res = await fetch(url, { credentials: 'same-origin', cache: 'no-store' });
+            const data = await res.json();
+            await whenChoicesReady();
+            if (select.choicesInstance) {
+                select.choicesInstance.destroy();
+                select.choicesInstance = null;
+            }
+            select.choicesInstance = new Choices(select, {
+                searchEnabled: select.hasAttribute('data-choices-search-true'),
+                allowHTML: false,
+                shouldSort: false,
+                placeholder: true
+            });
+            select.choicesInstance.setChoices(
+                data.map(x => ({ value: x.id, label: x.name })),
+                'value',
+                'label',
+                true
+            );
+        }
+
+        async function createRow(index, defaultData = {}) {
+            const tbody = document.getElementById("rows");
+            const tr = document.createElement("tr");
+            tr.setAttribute("data-index", index);
+            tr.innerHTML = `
+                <td><select class="form-select unit-area" name="Equipments[${index}].UnitAreaId" data-choices data-choices-search-true></select></td>
+                <td><select class="form-select equipment-type" name="Equipments[${index}].EquipmentTypeId" data-choices data-choices-search-true></select></td>
+                <td><input type="text" class="form-control tag-no" name="Equipments[${index}].TagNo" /></td>
+                <td><input type="text" class="form-control description" name="Equipments[${index}].Description" /></td>
+                <td><select class="form-select critical-rating" name="Equipments[${index}].CriticalRating"></select></td>
+                <td><button type="button" class="btn btn-soft-danger btn-sm btn-outlined-danger remove-equipment" title="Remove this Equipment?"><i class="bx bx-trash"></i></button></td>
+            `;
+            tbody.appendChild(tr);
+
+            const unitSelect = tr.querySelector(".unit-area");
+            const typeSelect = tr.querySelector(".equipment-type");
+            const crSelect = tr.querySelector(".critical-rating");
+
+            await Promise.all([
+                populateSelect(unitSelect, "/equipment/add?handler=UnitArea"),
+                populateSelect(typeSelect, "/equipment/add?handler=EquipmentType")
+            ]);
+
+            await whenChoicesReady();
+
+            if (crSelect.choicesInstance) crSelect.choicesInstance.destroy();
+
+            const ratingColors = {
+                "1": "#198754", // LOW
+                "2": "#ffc107", // MEDIUM
+                "3": "#dc3545"  // HIGH
+            };
+
+            crSelect.choicesInstance = new Choices(crSelect, {
+                searchEnabled: false,
+                shouldSort: false,
+                callbackOnCreateTemplates: function(template) {
+                    return {
+                        item: (item, data) => {
+                            console.log(item)
+                            const color = ratingColors[data.value] || "#000";
+                            return template(`
+                                <div class="${item.classNames.item} ${data.active ? item.classNames.selectedState : item.classNames.itemSelectable} ${data.disabled ? item.classNames.itemDisabled : ''}"
+                                    data-item data-id="${data.id}" data-value="${data.value}"
+                                    ${data.active ? 'aria-selected="true"' : ''} ${data.disabled ? 'aria-disabled="true"' : ''}>
+                                    <span class="choice-bullet me-1" style="background-color:${color};"></span>
+                                    ${data.label}
+                                </div>
+                            `);
+                        },
+                        choice: (choice, data) => {
+                            const color = ratingColors[data.value] || "#000";
+                            return template(`
+                                <div class="${choice.classNames.item} ${choice.classNames.itemChoice} ${data.disabled ? choice.classNames.itemDisabled : choice.classNames.itemSelectable}"
+                                    data-choice data-select-text="${this.config.itemSelectText}"
+                                    data-choice-selectable data-id="${data.id}" data-value="${data.value}">
+                                    <span class="choice-bullet me-1" style="background-color:${color};"></span>
+                                    ${data.label}
+                                </div>
+                            `);
+                        }
+                    };
+                }
+            });
+
+            crSelect.choicesInstance.setChoices(
+                criticalOptions.map(cr => ({ value: cr.Value, label: cr.Text })),
+                "value",
+                "label",
+                true
+            );
+            
+            bindTagValidation();
+        }
+
+        document.getElementById("addRow").addEventListener("click", () => {
+            createRow(rowIndex++);
+        });
+
+        document.getElementById("rows").addEventListener("click", function (e) {
+            const btn = e.target.closest(".remove-equipment");
+            if (!btn) return;
+
+            const row = btn.closest("tr");
+
+            Swal.fire({
+                title: "Are you sure?",
+                text: "This equipment will be removed.",
+                icon: "warning",
+                showCancelButton: true,
+                buttonStyling: false,
+                customClass: {
+                    confirmButton: "btn btn-secondary ms-2",
+                    cancelButton: "btn btn-soft-secondary"
+                },
+                confirmButtonText: "Yes, remove it",
+                cancelButtonText: "Cancel"
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    row.remove();
+
+                    Swal.fire({
+                        title: "Removed!",
+                        text: "Equipment has been removed.",
+                        icon: "success",
+                        timer: 1200,
+                        showConfirmButton: false
+                    });
+                }
+            });
+        });
+
+        async function init() {
+            await createRow(rowIndex++);
+        }
+        document.addEventListener('DOMContentLoaded', () => { init(); });
+
+        function bindTagValidation() {
+            document.querySelectorAll(".tag-no").forEach(input => {
+                input.oninput = () => {
+                    const all = [...document.querySelectorAll(".tag-no")].map(x => x.value.trim());
+                    const val = input.value.trim();
+                    input.classList.toggle("is-invalid", all.filter(v => v === val && v !== "").length > 1);
+                };
+            });
+        }
+
+        document.getElementById("equipmentForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const form = e.target;
+
+            const submitBtn = form.querySelector("button[type='submit']");
+            const original = submitBtn.innerHTML;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `<span class="spinner-border spinner-border-sm me-1"></span> Saving...`;
+
+            try {
+                const tags = [...document.querySelectorAll(".tag-no")].map(x => x.value.trim());
+                const duplicates = [...new Set(tags.filter((t, i, arr) => arr.indexOf(t) !== i))];
+                if (duplicates.length > 0) {
+                    Swal.fire({ icon: 'error', title: 'Duplicate Tag No', text: duplicates.join(', ') });
+                    return;
+                }
+
+                const data = new FormData(form);
+                const res = await fetch(form.action, { method: 'POST', body: data, credentials: 'same-origin' });
+
+                const ct = res.headers.get('content-type') || '';
+
+                if (ct.includes('application/json')) {
+                    const json = await res.json();
+                    if (!json.success) {
+                        Swal.fire({ icon: 'error', title: 'Error', text: json.errors?.join('; ') || 'Submission failed' });
+                        return;
+                    }
+                    Swal.fire({ icon: 'success', title: 'Success', text: 'Equipment saved' })
+                        .then(() => window.location.href = "/Equipment/Mapping");
+                    return;
+                }
+            }
+            finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = original;
+            }
+        });
+
+        /* Proses Dropzone Import */
+        const importModal = document.getElementById('importModal');
+        const dropzone = document.getElementById("dropzone");
+        const fileInput = document.getElementById("fileInput");
+        const fileNameDisplay = document.getElementById("fileName");
+        const maxFileSize = 15 * 1024 * 1024;
+        const allowedExtensions = ['xlsx', 'xls', 'csv'];
+
+        importModal.addEventListener('show.bs.modal', () => {
+
+            fileInput.value = '';
+
+            if (fileNameDisplay) fileNameDisplay.textContent = '';
+
+            const excelLabel = dropzone.querySelector('.excel-label');
+            if (excelLabel) excelLabel.textContent = 'XLS';
+        });
+
+
+        dropzone.addEventListener("click", () => fileInput.click());
+
+        dropzone.addEventListener("dragover", e => {
+            e.preventDefault();
+            dropzone.style.background = "#eee";
+        });
+        dropzone.addEventListener("dragleave", () => dropzone.style.background = "#fafafa");
+        dropzone.addEventListener("drop", e => {
+            e.preventDefault();
+            dropzone.style.background = "#fafafa";
+
+            handleFileSelection(e.dataTransfer.files);
+        });
+
+        fileInput.addEventListener("change", e => handleFileSelection(e.target.files));
+
+        function handleFileSelection(files) {
+            if (!files || files.length === 0) return;
+
+            const file = files[0];
+            const ext = file.name.split('.').pop().toLowerCase();
+
+            if (!allowedExtensions.includes(ext)) {
+                Swal.fire({ icon: 'error', title: 'Invalid File', text: 'Only XLS, XLSX, or CSV files are allowed.' });
+                fileInput.value = "";
+                fileNameDisplay.textContent = "";
+                return;
+            }
+
+            if (file.size > maxFileSize) {
+                Swal.fire({ icon: 'error', title: 'File Too Large', text: 'Maximum allowed file size is 15MB.' });
+                fileInput.value = "";
+                fileNameDisplay.textContent = "";
+                return;
+            }
+
+            const sizeMB = (file.size / (1024 * 1024)).toFixed(2);
+            fileNameDisplay.textContent = `${file.name} (${sizeMB} MB)`;
+        }
+
+        const headerMap = {
+            "Disiplin": "discipline",
+            "Unit Area": "unitArea",
+            "Equipment Type": "equipmentType",
+            "Tag no": "tagNumber",
+            "Description": "description",
+            "Critical Rating\r\n1= LOW; 2= MEDIUM; 3= HIGH": "criticalRating"
+        };
+
+        function readExcel(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+
+                reader.onload = (e) => {
+                    const data = new Uint8Array(e.target.result);
+                    const workbook = XLSX.read(data, { type: 'array' });
+
+                    const sheetName = workbook.SheetNames[0];
+                    const sheet = workbook.Sheets[sheetName];
+
+                    const json = XLSX.utils.sheet_to_json(sheet, { defval: "" });
+                    resolve(json);
+                };
+
+                reader.onerror = reject;
+                reader.readAsArrayBuffer(file);
+            });
+        }
+
+        function normalizeRow(row) {
+            const result = {};
+
+            Object.keys(row).forEach(key => {
+                if (key.startsWith("__EMPTY")) return;
+
+                const mappedKey = headerMap[key];
+                if (!mappedKey) return;
+
+                let value = row[key];
+
+                if (typeof value === "string") {
+                    value = value.trim();
+                }
+
+                result[mappedKey] = value;
+            });
+
+            return result;
+        }
+
+        function validateRows(rows) {
+            const errors = [];
+            const tagSet = new Set();
+
+            rows.forEach((row, index) => {
+                const rowErrors = [];
+
+                const unitArea = row.unitArea ? row.equipmentType.toString().trim() : "";
+                const equipmentType = row.equipmentType ? row.equipmentType.toString().trim() : "";
+                const tagNumber = row.tagNumber ? row.tagNumber.toString().trim().toUpperCase() : "";
+                
+                if (!unitArea) rowErrors.push("UNIT AREA IS EMPTY");
+                if (!equipmentType) rowErrors.push("EQUIPMENT TYPE IS EMPTY");
+                if (!tagNumber) rowErrors.push("TAG NUMBER IS EMPTY");
+
+                if (tagNumber) {
+                    if (tagSet.has(tagNumber)) {
+                        rowErrors.push(`DUPLICATE TAG NUMBER ${tagNumber}`);
+                    } else {
+                        tagSet.add(tagNumber);
+                    }
+                }
+
+                const rating = Number(row.criticalRating);
+                if (!Number.isInteger(rating) || ![1, 2, 3].includes(rating)) {
+                    rowErrors.push("CRITICAL RATING MUST BE : 1 (LOW), 2 (MEDIUM) OR 3 (HIGH)");
+                }
+
+                if (rowErrors.length) {
+                    errors.push({
+                        row: index + 2,
+                        tagNumber: tagNumber || "-",
+                        messages: rowErrors
+                    });
+                }
+                row.tagNumber = tagNumber;
+            });
+
+            return errors;
+        }
+
+
+        function buildErrorTable(errors) {
+            return `
+                <div class="table-responsive">
+                    <table class="table table-sm table-bordered table-striped align-middle mb-0">
+                        <thead class="table-danger">
+                            <tr>
+                                <th style="width:5%">#</th>
+                                <th style="width:10%;">ROW</th>
+                                <th style="width:20%; text-align: left !important;">TAG NUMBER</th>
+                                <th style="text-align: left !important;">ERROR MESSAGE</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${errors.map((e, i) => `
+                                <tr>
+                                    <td class="text-center">${i + 1}</td>
+                                    <td class="text-center">${e.row}</td>
+                                    <td class="fw-semibold text-nowrap" style="text-align: left !important;">${e.tagNumber || "-"}</td>
+                                    <td style="text-align: left !important;">
+                                        ${e.messages.map(m => `${m}`).join(", ")}
+                                    </td>
+                                </tr>
+                            `).join("")}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        @* 
+        document.getElementById("importForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const form = e.target;
+
+            if (!fileInput.files || fileInput.files.length === 0) {
+                Swal.fire({ icon: 'error', title: 'No File', text: 'Please choose a file to import.' });
+                return;
+            }
+
+            submitBtn.disabled = true;
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = `<span class="spinner-border spinner-border-sm me-1"></span> Processing...`;
+
+            try {
+                const data = new FormData(form);
+                const res = await fetch(form.action, { method: 'POST', body: data });
+                const json = await res.json();
+
+                if (!json.success) {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'IMPORT FAILED',
+                        html: json.message || 'Something went wrong.'
+                    });
+                } else {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'IMPORT SUCCESSFULLY',
+                        html: json.message || 'Import successful!'
+                    }).then(() => {
+                        window.location.href = "/Equipment/Mapping";
+                    });
+                }
+
+            } catch (err) {
+                console.error(err);
+                Swal.fire({ icon: 'error', title: 'IMPORT FAILED', text: 'Internal server error, please try again later !' });
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalText;
+            }
+        }); 
+        *@
+
+        const submitBtn = document.querySelector("#importForm button[type='submit']");
+        document.getElementById("importForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const form = e.target;
+
+            if (!fileInput.files.length) {
+                Swal.fire({ icon: 'error', title: 'No File', text: 'Please choose a file to import.' });
+                return;
+            }
+
+            submitBtn.disabled = true;
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = `<span class="spinner-border spinner-border-sm me-1"></span> Processing...`;
+
+            try {
+                const file = fileInput.files[0];
+
+                const rawRows = await readExcel(file);
+                const rows = rawRows.map(normalizeRow);
+
+                if (!rows.length) {
+                    Swal.fire({ icon: 'error', title: 'Empty File', text: 'Excel file is empty.' });
+                    return;
+                }
+
+                const errors = validateRows(rows);
+
+                if (errors.length) {
+                    Swal.fire({
+                        width: '100%',
+                        padding: 0,
+                        showConfirmButton: true,
+                        showCloseButton: true,
+                        confirmButtonText: 'OKAY, FIX ERRORS & RE-UPLOAD AGAIN',
+                        customClass: {
+                            popup: 'swal-fullscreen',
+                            confirmButton: 'btn btn-danger'
+                        },
+                        buttonsStyling: false,
+                        didOpen: () => {
+                            const container = Swal.getHtmlContainer();
+                            container.style.maxHeight = 'calc(100vh - 180px)';
+                            container.style.overflowY = 'auto';
+                        },
+                        html: `
+                            <div class="text-start mb-3">
+                                <h4 class="text-danger mb-1">IMPORT VALIDATION ERROR</h4>
+                                <p class="text-muted mb-2">
+                                    Please review the errors below.
+                                </p>
+                            </div>
+                            ${buildErrorTable(errors)}
+                        `
+                    });
+
+
+                    return;
+                }
+
+                const tags = rows.map(r => r.tagNumber.toString().trim());
+
+                const data = new FormData(form);
+                const res = await fetch(form.action, { method: 'POST', body: data });
+                const json = await res.json();
+
+                if (!json.success) {
+                    Swal.fire({
+                        width: '100%',
+                        padding: 0,
+                        showConfirmButton: true,
+                        showCloseButton: true,
+                        confirmButtonText: 'OKAY, FIX ERRORS & RE-UPLOAD AGAIN',
+                        customClass: {
+                            popup: 'swal-fullscreen',
+                            confirmButton: 'btn btn-danger'
+                        },
+                        buttonsStyling: false,
+                        didOpen: () => {
+                            const container = Swal.getHtmlContainer();
+                            container.style.maxHeight = 'calc(100vh - 180px)';
+                            container.style.overflowY = 'auto';
+                        },
+                        html: `
+                            <div class="text-start mb-3">
+                                <h4 class="text-danger mb-1">IMPORT VALIDATION ERROR</h4>
+                                <p class="text-muted mb-2">
+                                    Please review the errors below.
+                                </p>
+                            </div>
+                            ${buildErrorTable(json.errors)}
+                        `
+                    });
+                } else {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'IMPORT SUCCESSFULLY',
+                        html: json.message || 'Import successful!'
+                    }).then(() => {
+                        window.location.href = "/Equipment/Mapping";
+                    });
+                }
+
+            } catch (err) {
+                console.error(err);
+                Swal.fire({
+                    icon: 'error',
+                    title: 'IMPORT FAILED',
+                    text: 'Failed to process Excel file.'
+                });
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalText;
+            }
+        });
+
+        /* End Proses Dropzone Import*/
+
+        let isDownloading = false;
+
+        document.getElementById("btnDownload").addEventListener("click", async function () {
+            if (isDownloading) return;
+
+            isDownloading = true;
+            const btn = this;
+
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Downloading...';
+
+            try {
+                const response = await fetch("?handler=DownloadTemplate", {
+                    method: "GET",
+                    headers: {
+                        "X-Requested-With": "XMLHttpRequest"
+                    }
+                });
+
+                const contentType = response.headers.get("content-type");
+
+                if (!response.ok) {
+                    throw new Error("Download failed.");
+                }
+
+                if (contentType && contentType.includes("application/json")) {
+                    const json = await response.json();
+                    throw new Error(json.message || "Failed to download template.");
+                }
+
+                let fileName = "equipment_template.xlsx";
+                const disposition = response.headers.get("content-disposition");
+
+                if (disposition && disposition.includes("filename")) {
+                    const match = disposition.match(/filename\*?=(?:UTF-8'')?["']?([^;"']+)/i);
+                    if (match && match[1]) {
+                        fileName = decodeURIComponent(match[1]);
+                    }
+                }
+
+                const blob = await response.blob();
+                const url = window.URL.createObjectURL(blob);
+
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = fileName;
+                document.body.appendChild(a);
+                a.click();
+
+                window.URL.revokeObjectURL(url);
+                document.body.removeChild(a);
+
+                Swal.fire({
+                    toast: true,
+                    position: 'top-end',
+                    icon: 'success',
+                    text: 'Your equipment template upload has been downloaded successfully!',
+                    showConfirmButton: false,
+                    timer: 3000,
+                    timerProgressBar: true
+                });
+            }
+            catch (err) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Download Failed',
+                    text: err.message || 'Unexpected error occurred.'
+                });
+            }
+            finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="bi bi-download"></i> Download';
+                isDownloading = false;
+            }
+        });
+
+    </script>
+}

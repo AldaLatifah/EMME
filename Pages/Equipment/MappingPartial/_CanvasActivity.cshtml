@@ -1,0 +1,148 @@
+<div class="offcanvas offcanvas-end border-0 activity-canvas" tabindex="-1" id="rightbar-offcanvas"
+    data-bs-scroll="true">
+
+    <div class="card h-100 rounded-0">
+
+        <div class="card-header bg-white py-3 border-bottom-0 position-relative">
+
+            <h6 class="fw-bold mb-0 pe-5" id="offcanvas-title">-</h6>
+
+            <button type="button" class="btn-close position-absolute top-50 end-0 translate-middle-y me-3"
+                data-bs-dismiss="offcanvas"></button>
+
+        </div>
+
+        <div class="card-body pt-0 small">
+
+            <div>
+                <div class="mt-2 mb-2 small">
+                    <label class="text-muted">Status : </label><br />
+                    <span class="fw-bold" id="offcanvas-status">-</span>
+                    <br />
+                    <br />
+                    <div id="approval-dates-container">
+                        <label class="text-muted">Date Approval :</label><br />
+                        <span>Supervisor - <span id="offcanvas-date-spv" class="fw-bold"></span></span><br />
+                        <span>Section Head - <span id="offcanvas-date-sh" class="fw-bold"></span></span>
+
+                        <div id="finalization-date-container" style="display:none;">
+                            <br />
+                            <label class="text-muted">Finalization Date:</label><br />
+                            <span>Manager - <span id="offcanvas-date-manager" class="fw-bold"></span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-1 pt-2" id="offcanvas-installations">
+                    @foreach (var ins in Model.Installations)
+                    {
+                        var isReadOnly = Model.CurrentUser.Role == Velex.Models.UserRoles.MANAGER || Model.CurrentUser.Role == Velex.Models.UserRoles.SPV || Model.CurrentUser.Role == Velex.Models.UserRoles.SH;
+                        var isStaffRestricted = Model.CurrentUser.Role == Velex.Models.UserRoles.STAFF && (Model.CurrentUser.MaintenanceAreaId != Model.Item.CreatorMaintenanceAreaId || Model.CurrentUser.DisciplineId != Model.Item.CreatorDisciplineId);
+                        var isInstallationDisabled = isReadOnly || isStaffRestricted;
+
+                        <div class="d-flex justify-content-between align-items-center mb-2" data-install-id="@ins.Id">
+                            <div class="d-flex align-items-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 16 16" style="@(isInstallationDisabled ? "display:none;" : "")">
+                                    <path fill="currentColor" fill-rule="evenodd"
+                                        d="M5.5 4.75a.75.75 0 1 1 1.5 0a.75.75 0 0 1-1.5 0m3.5 0a.75.75 0 1 1 1.5 0a.75.75 0 0 1-1.5 0M5.5 7.995a.75.75 0 1 1 1.5 0a.75.75 0 0 1-1.5 0m3.5 0a.75.75 0 1 1 1.5 0a.75.75 0 0 1-1.5 0M5.5 11.25a.75.75 0 1 1 1.5 0a.75.75 0 0 1-1.5 0"
+                                        clip-rule="evenodd" />
+                                </svg>
+                                <div class="form-check form-todo ps-4">
+                                    <input type="checkbox" class="form-check-input rounded-circle mt-0 fs-18"
+                                        @(ins.Status ? "checked" : "") @(isInstallationDisabled ? "disabled" : "")>
+                                    <label class="form-check-label">@ins.Name</label>
+                                </div>
+                            </div>
+                            <div>
+                                <i class="bx bx-pencil text-warning fs-4 cursor-pointer" data-action="edit-installation"
+                                    data-id="@ins.Id" style="@(isInstallationDisabled ? "pointer-events:none; opacity:0.5;" : "")"></i>
+                                <i class="bx bx-trash text-danger fs-4 cursor-pointer" data-action="delete-installation"
+                                    data-id="@ins.Id" style="@(isInstallationDisabled ? "pointer-events:none; opacity:0.5;" : "")"></i>
+                            </div>
+                        </div>
+                    }
+
+                </div>
+
+            @{
+                var isRestrictedStaff = Model.CurrentUser.Role == Velex.Models.UserRoles.STAFF && (Model.CurrentUser.MaintenanceAreaId != Model.Item.CreatorMaintenanceAreaId || Model.CurrentUser.DisciplineId != Model.Item.CreatorDisciplineId);
+            }
+            @if (Model.CurrentUser.Role != Velex.Models.UserRoles.SPV && Model.CurrentUser.Role != Velex.Models.UserRoles.SH && Model.CurrentUser.Role != Velex.Models.UserRoles.MANAGER && !isRestrictedStaff)
+            {
+                <button id="btnAddInstallation" class="btn btn-sm btn-soft-secondary mt-2 w-100">Add</button>
+            }
+            </div>
+
+            <!-- Remark -->
+            <div class="mt-3">
+                <div class="form-check form-todo ps-4">
+                    <input type="checkbox" class="form-check-input rounded-circle mt-0 fs-18" id="mapping-ny-check">
+                    <label class="form-check-label">N/Y Check</label>
+                </div>
+            </div>
+
+            <div class="mt-3">
+                <label class="fw-bold mb-1">Remark</label>
+                <input type="text" class="form-control form-control-sm" id="remark-input" placeholder="Remark"
+                    autocomplete="off" spellcheck="false">
+            </div>
+
+            @if (Model.CurrentUser.Role == Velex.Models.UserRoles.SPV || Model.CurrentUser.Role == Velex.Models.UserRoles.SH)
+            {
+                <div class="d-flex gap-2 mt-3">
+                    <button class="btn btn-outline-danger btn-sm w-50" id="btn-reject">Reject</button>
+                    <button class="btn btn-success btn-sm w-50" id="btn-approve">Approve</button>
+                </div>
+
+                <!-- Reject Modal -->
+                <div class="modal fade" id="rejectModal" tabindex="-1" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title">Reject Activity</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="mb-3">
+                                    <label for="rejectReason" class="form-label">Reason</label>
+                                    <textarea class="form-control" id="rejectReason" rows="3" placeholder="Enter reason for rejection..."></textarea>
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                <button type="button" class="btn btn-danger" id="btn-confirm-reject">Reject</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+            else if (Model.CurrentUser.Role == Velex.Models.UserRoles.MANAGER)
+            {
+                <div class="mt-4 border-top pt-3" id="manager-section">
+                    <label class="fw-bold mb-2">Manager Finalization</label>
+                    <div class="d-flex gap-3 mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="managerDecision" id="mgr-approve" value="approve" checked>
+                            <label class="form-check-label" for="mgr-approve">Approved</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="managerDecision" id="mgr-reject" value="reject">
+                            <label class="form-check-label" for="mgr-reject">Not Approved</label>
+                        </div>
+                    </div>
+                    <button class="btn btn-success btn-sm w-100" id="btn-manager-save">Save</button>
+                </div>
+            }
+            else
+            {
+                <button class="btn btn-secondary btn-sm mt-3 w-100" id="btn-save-mapping">Save</button>
+            }
+            <div class="mt-4 border-top pt-3">
+                <h5 class="fw-bold">Log</h5>
+                <div id="section-log"></div>
+            </div>
+
+        </div>
+
+    </div>
+</div>

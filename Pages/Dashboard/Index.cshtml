@@ -1,0 +1,247 @@
+@page "/"
+@using Velex.Helpers
+@using Velex.Models
+@model Velex.Pages.Dashboard.IndexModel
+
+@{
+    var title = ViewBag.Title != null ? ViewBag.Title : "";
+    var user = SessionHelper.GetUserSession(HttpContext);
+}
+
+@section Styles {
+    <link href="~/vendor/apexcharts/apexcharts.css" rel="stylesheet" asp-append-version="true">
+    <link href="~/css/dashboard.css" rel="stylesheet" asp-append-version="true">
+}
+
+<div class="row mt-3">
+    @if(user!.Role != UserRoles.ADMIN){
+        @await Html.PartialAsync("_IndexSkeleton")
+        <div id="dashboard-content" class="d-none">
+            <div class="row">
+                <div class="col-md-12 mb-2">
+                    <h4 class="mb-0">Welcome back, @(user?.Name ?? "Guest") 👋</h4>
+                    @if(user!.Role == UserRoles.STAFF){
+                        <span>@(user?.Discipline?.Name ?? "No Discipline") @(user?.MaintenanceArea?.Name ?? "")</span>
+                    }
+                </div>
+                <div class="col-md-12 col-xxl-12 mb-2">
+                    <span class="fw-bold fw-500">Summary Mapping
+                        @if(user!.Role == UserRoles.STAFF){
+                            @(user?.Discipline?.Name ?? "No Discipline")
+                        }
+                    </span>
+                </div>
+                <div class="col-md-4 col-xxl-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div>
+                                    <h4 class="mb-0 fw-bold mb-2" id="mappingCount">0</h4>
+                                    <p class="text-muted">Total Equipment</p>
+                                </div>
+                                <div>
+                                    <div class="avatar-lg d-inline-block me-1">
+                                        <span class="avatar-title bg-secondary-subtle text-secondary rounded-circle">
+                                            <svg class="fs-32" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M16 29.3329V15.9995M16 15.9995L27.6133 9.33288M16 15.9995L4.38667 9.33288M22 5.69288L10 12.5595M17.3333 28.9729C16.9279 29.2069 16.4681 29.3301 16 29.3301C15.5319 29.3301 15.0721 29.2069 14.6667 28.9729L5.33333 23.6395C4.92835 23.4057 4.59197 23.0695 4.35795 22.6647C4.12392 22.2598 4.00048 21.8005 4 21.3329V10.6662C4.00048 10.1986 4.12392 9.73929 4.35795 9.33443C4.59197 8.92956 4.92835 8.59336 5.33333 8.35954L14.6667 3.02621C15.0721 2.79216 15.5319 2.66895 16 2.66895C16.4681 2.66895 16.9279 2.79216 17.3333 3.02621L26.6667 8.35954C27.0716 8.59336 27.408 8.92956 27.6421 9.33443C27.8761 9.73929 27.9995 10.1986 28 10.6662V21.3329C27.9995 21.8005 27.8761 22.2598 27.6421 22.6647C27.408 23.0695 27.0716 23.4057 26.6667 23.6395L17.3333 28.9729Z" stroke="#017CCC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div>
+                                    <a href="/equipment/mapping?progress=done" class="text-decoration-none text-reset">
+                                        <h4 class="mb-0 fw-bold mb-2" id="mappingReadyCount">0</h4>
+                                        <p class="text-muted">Total Mapping Ready</p>
+                                    </a>
+                                </div>
+                                <div>
+                                    <div class="avatar-lg d-inline-block me-1">
+                                        <span class="avatar-title bg-success-subtle text-success rounded-circle">
+                                            <svg class="fs-32" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24" >
+                                                <path d="M6 22 8 22 8 8 12 8 7 2 2 8 6 8 6 22z"></path><path d="M19 2 17 2 17 16 13 16 18 22 23 16 19 16 19 2z"></path>
+                                            </svg>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div>
+                                    <a href="/equipment/mapping?progress=in" class="text-decoration-none text-reset">
+                                        <h4 class="mb-0 fw-bold mb-2" id="mappingOngoingCount">0</h4>
+                                        <p class="text-muted">On Going Mapping </p>
+                                    </a>
+                                </div>
+                                <div>
+                                    <div class="avatar-lg d-inline-block me-1">
+                                        <span class="avatar-title bg-warning-subtle text-warning text-center rounded-circle">       
+                                            <i class='bx bx-hourglass fs-32'></i> 
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div>
+                                    <a href="/equipment/mapping?progress=ny" class="text-decoration-none text-reset">
+                                        <h4 class="mb-0 fw-bold mb-2" id="mappingCheckCount">0</h4>
+                                        <p class="text-muted">Total N/Y Check</p>
+                                    </a>
+                                </div>
+                                <div>
+                                    <div class="avatar-lg d-inline-block me-1">
+                                        <span class="avatar-title bg-danger-subtle text-danger rounded-circle">
+                                            <svg class="fs-32" width="28" height="29" viewBox="0 0 28 29" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M21 21.9706L26.3333 16.6373M25 11.6639L25 8.99727C24.9995 8.52963 24.8761 8.07035 24.6421 7.66548C24.408 7.26062 24.0717 6.92442 23.6667 6.6906L14.3333 1.35727C13.9279 1.12322 13.4681 1 13 1C12.5319 1 12.0721 1.12322 11.6667 1.35727L2.33333 6.6906C1.92835 6.92442 1.59197 7.26062 1.35795 7.66548C1.12392 8.07035 1.00048 8.52963 1 8.99727L1 19.6639C1.00048 20.1316 1.12392 20.5909 1.35795 20.9957C1.59197 21.4006 1.92835 21.7368 2.33333 21.9706L11.6667 27.3039C12.0721 27.538 12.5319 27.6612 13 27.6612C13.4681 27.6612 13.9279 27.538 14.3333 27.3039L17 25.7839M7 4.02393L19 10.8906M1.38667 7.66393L13 14.3306M13 14.3306L24.6133 7.66393M13 14.3306L13 27.6639M26.3333 21.9706L21 16.6373" stroke="#ED1B2F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-8 col-xxl-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-7 pe-0">
+                                    <div class="h-100">
+                                        <h6 class="fw-semibold">Total Daily Equipment Ready</h6>
+                                        <div id="dailyBarEquipment"></div>
+                                    </div>
+                                </div>
+
+                                <!-- RADIAL % READINESS -->
+                                <div class="col-md-5 ps-0">
+                                    <div class="h-100 d-flex flex-column justify-content-center align-items-center">
+                                        <h6 class="fw-semibold">% Readiness Equipment</h6>
+                                        <div id="readinessRadial"></div>
+                                        <p class="mt-2 mb-0 text-muted">% Equipment yang Ready</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12 col-xxl-12 mb-2">
+                    <span class="fw-bold fw-500">Summary Monitoring 
+                        @if(user!.Role == UserRoles.STAFF){
+                            @(user?.Discipline?.Name ?? "No Discipline")
+                        }
+                    </span>
+                </div>
+                <div class="col-md-4 col-xxl-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div>
+                                    <a href="/equipment/monitoring?status=repair" class="text-decoration-none text-reset">
+                                        <h4 class="mb-0 fw-bold mb-2" id="underRepairCount">0</h4>
+                                        <p class="text-muted">Equipment on Repair</p>
+                                    </a>
+                                </div>
+                                <div>
+                                    <div class="avatar-lg d-inline-block me-1">
+                                        <span class="avatar-title bg-danger-subtle text-danger rounded-circle">
+                                            <svg class="fs-32" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M20 16L7.50266 28.4973C7.24002 28.7601 6.9282 28.9685 6.585 29.1107C6.24181 29.2529 5.87396 29.3262 5.50247 29.3262C4.7522 29.3264 4.0326 29.0284 3.50199 28.498C2.97138 27.9676 2.67322 27.2481 2.6731 26.4978C2.67297 25.7475 2.97089 25.0279 3.50133 24.4973L16 12M24 20L29.3333 14.6667M28.6667 15.3333L26.1147 12.7813C25.6145 12.2814 25.3335 11.6032 25.3333 10.896V10.4373C25.3332 9.73015 25.0521 9.05198 24.552 8.552L22.3427 6.34267C20.8428 4.84309 18.8089 4.00045 16.688 4H12L13.6573 5.65733C15.1572 7.15749 15.9999 9.19197 16 11.3133V13.3333L18.6667 16H20.2293C20.9365 16.0002 21.6147 16.2812 22.1147 16.7813L24.6667 19.3333" stroke="#ED1B2F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div>
+                                    <a href="/equipment/monitoring?status=running" class="text-decoration-none text-reset">
+                                        <h4 class="mb-0 fw-bold mb-2" id="runningCount">0</h4>
+                                        <p class="text-muted">Equipment Running</p>
+                                    </a>
+                                </div>
+                                <div>
+                                    <div class="avatar-lg d-inline-block me-1">
+                                        <span class="avatar-title bg-secondary-subtle text-secondary rounded-circle">
+                                                <svg class="fs-32" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M4 16C4 12.8174 5.26428 9.76516 7.51472 7.51472C9.76516 5.26428 12.8174 4 16 4C19.3547 4.01262 22.5747 5.32163 24.9867 7.65333L28 10.6667M28 10.6667V4M28 10.6667H21.3333M28 16C28 19.1826 26.7357 22.2348 24.4853 24.4853C22.2348 26.7357 19.1826 28 16 28C12.6453 27.9874 9.42529 26.6784 7.01333 24.3467L4 21.3333M4 21.3333H10.6667M4 21.3333V28" stroke="#4CAF50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                                </svg>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div>
+                                    <a href="/equipment/monitoring?status=idle" class="text-decoration-none text-reset">
+                                        <h4 class="mb-0 fw-bold mb-2" id="idleCount">0</h4>
+                                        <p class="text-muted">Equipment Idle</p>
+                                    </a>
+                                </div>
+                                <div>
+                                    <div class="avatar-lg d-inline-block me-1">
+                                        <span class="avatar-title bg-warning-subtle text-warning text-center rounded-circle">       
+                                            <i class='bx bx-hourglass fs-32'></i> 
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div>
+                                    <a href="/equipment/monitoring?status=notrunning" class="text-decoration-none text-reset">
+                                        <h4 class="mb-0 fw-bold mb-2" id="notRunningCount">0</h4>
+                                        <p class="text-muted">Equipment Not Running</p>
+                                    </a>
+                                </div>
+                                <div>
+                                    <div class="avatar-lg d-inline-block me-1">
+                                        <span class="avatar-title bg-dark-subtle text-light rounded-circle">       
+                                                <svg class="fs-32" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M12.6666 16.6667L19.3333 10M19.3333 16.6667L12.6666 10M15.9999 22.6667V28M21.3333 28H10.6666M26.6666 4H5.33325C3.86049 4 2.66659 5.19391 2.66659 6.66667V20C2.66659 21.4728 3.86049 22.6667 5.33325 22.6667H26.6666C28.1393 22.6667 29.3333 21.4728 29.3333 20V6.66667C29.3333 5.19391 28.1393 4 26.6666 4Z" stroke="#6B6B6B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                                </svg>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-8 col-xxl-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <h6 class="fw-semibold">Total Daily Activity Monitoring</h6>
+                            <div id="dailyBar"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        @section Scripts {
+            <script src="~/vendor/apexcharts/apexcharts.min.js" defer asp-append-version="true"></script>
+            <script src="~/js/pages/dashboard.js" defer asp-append-version="true"></script>
+        }
+    }
+</div>

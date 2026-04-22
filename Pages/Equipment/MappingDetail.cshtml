@@ -1,0 +1,520 @@
+@page "/equipment/mapping/{id}"
+@model Velex.Pages.Equipment.MappingDetailModel
+@{
+    ViewBag.ActiveMenu = "mapping";
+
+    var isReadOnly = Model.CurrentUser.Role == Velex.Models.UserRoles.SPV || Model.CurrentUser.Role == Velex.Models.UserRoles.SH || Model.CurrentUser.Role == Velex.Models.UserRoles.MANAGER;
+
+    var isStaffRestricted = Model.IsStaffRestricted;
+
+    var isActionDisabled = isReadOnly || isStaffRestricted;
+}
+
+@section Styles {
+        <link href="~/css/mapping.css" rel="stylesheet" type="text/css" asp-append-version="true" />
+        <link href="~/vendor/gridjs/theme/mermaid.min.css" rel="stylesheet" type="text/css" />
+}
+
+<div class="mapping-wrapper">
+    <div class="row">
+        <div class="col-xl-12 d-flex justify-content-between align-items-center mb-1">
+            <h4 class="mb-2">Mapping @Model.Item.TagNumber <i class="bx bx-info-circle" id="gi-view"></i></h4>
+        </div>
+
+        <div class="col-xl-12">
+            <div class="card shadow-sm pt-2">
+                <div class="card-body p-0">
+                    <ul class="nav nav-tabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <a class="nav-link active" data-bs-toggle="tab" href="#tab-update" role="tab">Update
+                                Mapping</a>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <a class="nav-link" data-bs-toggle="tab" href="#tab-images" role="tab">Images</a>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <a class="nav-link" data-bs-toggle="tab" href="#tab-files" role="tab">File Management</a>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <a class="nav-link" data-bs-toggle="tab" href="#tab-issues" role="tab">Issues <span id="total-issues" class="badge rounded-pill bg-danger ms-1"></span></a>
+                        </li>
+                    </ul>
+                    <div class="tab-content p-0 mt-3">
+                        <div class="tab-pane fade show active" id="tab-update" role="tabpanel">
+                            <div class="container ps-3 pe-3 mb-2">
+
+                                @Html.AntiForgeryToken()
+                                <!-- Summary -->
+                                <div class="row align-items-center mb-3">
+                                    <div class="col">
+                                        <span class="fw-bold">Summary Progress Mapping
+                                            <span class="fw-normal text-muted small">(<i class="bx bx-loader-lines"></i> <span id="summary-progress-val">@Model.Item.Progress</span>%)</span>
+                                        </span>
+                                    </div>
+                                    <div class="col-auto">
+                                        <span id="schedule-badge" class="badge rounded-pill @(string.IsNullOrWhiteSpace(Model.ScheduleText) ? "d-none bg-secondary" : Model.ScheduleBadgeClass)">@(!string.IsNullOrWhiteSpace(Model.ScheduleText) ? Model.ScheduleText : "")</span>
+                                    </div>
+                                </div>
+
+                                <!-- Activity Table -->
+                                <div class="row">
+                                    <div class="col">
+                                        <h4 class="fw-bold">Activity</h4>
+                                        <div class="table-responsive">
+                                            <table class="table table-hover table-borderless align-middle mb-0">
+                                                <thead class="table-light fw-bold">
+                                                    <tr>
+                                                        <th>Activity</th>
+                                                        <th width="20%">Date</th>
+                                                        <th width="20%">Status Approval</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody id="activity-body">
+                                                    @foreach (var a in Model.Activities)
+
+                                                    {
+
+                                                        var statusText = a.StatusActivity == 0 ? "-" :
+
+                                                            (a.StatusActivity == 1 ? "Waiting For Approval" :
+
+                                                            (a.StatusActivity == 2 ? "Rejected" :
+
+                                                            (a.StatusActivity == 3 ? "Approved" : "Approved By Manager")));
+
+
+
+                                                        var badgeColor = statusText == "-" ? "bg-secondary" :
+
+                                                            statusText == "Waiting For Approval" ? "bg-secondary" :
+
+                                                            statusText == "Rejected" ? "bg-danger" : "bg-success";
+
+                                                            <tr data-activity-id="@a.Id" class="activity-row" role="button">
+                                                                <td>@a.Name</td>
+                                                                <td>@a.Date.ToString("dd/MM/yyyy")</td>
+
+                                                                <td>
+                                                                @if (statusText == "-")
+
+                                                                {
+                                                                            <span class="badge-status">-</span>
+                                                                }
+
+                                                                else
+
+                                                                {
+                                                                            <span class="badge rounded-pill @badgeColor badge-status">@statusText</span>
+                                                                }
+                                                                </td>
+                                                            </tr>
+                                                    }
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                        @if (!isActionDisabled && !Model.Item.IsFinalApprove && !Model.HasCompletedActivitySubmission)
+
+                                        {
+                                                <button type="button" id="btnAddActivity"
+                                                        class="btn btn-outline-secondary bg-soft-secondary w-100">
+                                                    <i class="bx bx-plus-circle"></i> Add Activity
+                                                </button>
+                                        }
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="tab-pane fade" id="tab-images" role="tabpanel">
+                            <div class="container ps-3 pe-3">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <div>
+                                        <strong class="fs-4 fw-700">Image Management </strong><span class="fw-400">(*ONLY JPG and
+                                            PNG)</span>
+                                    </div>
+                                    @if (!isActionDisabled)
+
+                                    {
+                                            <button type="button" class="btn btn-soft-secondary" data-bs-toggle="modal"
+                                                data-bs-target="#uploadModal"><i class="bx bx-upload"></i> Upload</button>
+                                    }
+                                </div>
+                            </div>
+                            <div class="">
+                                <table class="table table-borderless align-middle mb-0">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th style="width: 12%;">Image</th>
+                                            <th style="width: 36%;">Name</th>
+                                            <th style="width: 20%;">Modified Date</th>
+                                            <th style="width: 16%;">Size</th>
+                                            <th style="width: 16%;" class="text-end">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="imagesTbody">
+                                        @if (Model.Images.Count == 0)
+
+                                        {
+                                                <tr>
+                                                    <td colspan="5" class="text-muted">No images found.</td>
+                                                </tr>
+                                        }
+
+                                        else
+
+                                        {
+
+                                            foreach (var img in Model.Images)
+
+                                            {
+                                                        <tr>
+                                                            <td>
+                                                                <img src="@img.Path" alt="@img.Name"
+                                                                    class="img-thumbnail activity-document"
+                                                                    style="max-height:60px; object-fit:cover;" />
+                                                        @if (img.IsThumbnail)
+
+                                                        {
+                                                                        <span class="badge badge-soft-info ms-1">Thumbnail</span>
+                                                        }
+                                                            </td>
+                                                            <td>@img.Name</td>
+                                                            <td>@img.UpdatedAt.ToString("dd/MM/yyyy")</td>
+                                                            <td>@(img.Size.HasValue ? ($"{(img.Size.Value / (1024d * 1024d)):N2} MB") :
+                                                                                                            "-")
+                                                            </td>
+                                                            <td class="text-end">
+                                                                <div class="dropdown">
+                                                                    <button class="btn btn-link text-muted" type="button"
+                                                                        data-bs-toggle="dropdown" aria-expanded="false">
+                                                                        <i class="bx bx-dots-vertical-rounded"></i>
+                                                                    </button>
+                                                                    <ul class="dropdown-menu dropdown-menu-end">
+                                                                @if (!isActionDisabled)
+
+                                                                {
+                                                                                <li><a class="dropdown-item" href="#" data-action="thumbnail"
+                                                                                        data-id="@img.Id">Set as Thumbnail</a></li>
+                                                                                <li><a class="dropdown-item" href="#" data-action="rename"
+                                                                                        data-id="@img.Id" data-name="@img.Name">Rename</a></li>
+                                                                }
+                                                                        <li><a class="dropdown-item" href="@img.Path" target="_blank"
+                                                                                rel="noopener noreferrer">View Image</a></li>
+                                                                        <li><a class="dropdown-item" href="@img.Path"
+                                                                                download="@img.Name">Download</a></li>
+                                                                @if (!isActionDisabled)
+
+                                                                {
+                                                                                <li><a class="dropdown-item text-danger" href="#"
+                                                                                        data-action="delete" data-id="@img.Id">Delete</a></li>
+                                                                }
+                                                                    </ul>
+                                                                </div>
+                                                            </td>
+                                                        </tr>
+                                            }
+
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="tab-files" role="tabpanel">
+                            <div class="container ps-3 pe-3">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <div>
+                                        <strong class="fs-4 fw-700">File Management </strong><span class="fw-400">(*ONLY PDF, XLS,
+                                            PPT,
+                                            DOC)</span>
+                                    </div>
+                                    @if (!isActionDisabled)
+
+                                    {
+                                            <button type="button" class="btn btn-soft-secondary" data-bs-toggle="modal"
+                                                data-bs-target="#uploadFileModal"><i class="bx bx-upload"></i> Upload</button>
+                                    }
+                                </div>
+                            </div>
+                            <div class="">
+                                <table class="table table-borderless align-middle mb-0">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th style="width: 40%;">Name</th>
+                                            <th style="width: 20%;">Modified Date</th>
+                                            <th style="width: 15%;">Extension</th>
+                                            <th style="width: 15%;">Size</th>
+                                            <th style="width: 10%;" class="text-end">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="filesTbody">
+                                        @if (Model.Files.Count == 0)
+
+                                        {
+                                                <tr>
+                                                    <td colspan="5" class="text-muted">No files found.</td>
+                                                </tr>
+                                        }
+
+                                        else
+
+                                        {
+
+                                            foreach (var f in Model.Files)
+
+                                            {
+                                                        <tr>
+                                                            <td>
+                                                                <a href="@f.Path" class="activity-document">@f.Name</a>
+                                                            </td>
+                                                            <td>@f.UpdatedAt.ToString("dd/MM/yyyy")</td>
+                                                            <td>@f.Extension</td>
+                                                            <td>@(f.Size.HasValue ? ($"{(f.Size.Value / (1024d * 1024d)):N2} MB") : "-")
+                                                            </td>
+                                                            <td class="text-end">
+                                                                <div class="dropdown">
+                                                                    <button class="btn btn-link text-muted" type="button"
+                                                                        data-bs-toggle="dropdown" aria-expanded="false">
+                                                                        <i class="bx bx-dots-vertical-rounded"></i>
+                                                                    </button>
+                                                                    <ul class="dropdown-menu dropdown-menu-end">
+                                                                @if (!isActionDisabled)
+
+                                                                {
+                                                                                <li><a class="dropdown-item" href="#" data-action="file-rename"
+                                                                                        data-id="@f.Id" data-name="@f.Name">Rename</a></li>
+                                                                }
+                                                                        <li><a class="dropdown-item" href="@f.Path" target="_blank"
+                                                                                rel="noopener noreferrer">View File</a></li>
+                                                                        <li><a class="dropdown-item" href="@f.Path"
+                                                                                download="@f.Name">Download</a></li>
+                                                                @if (!isActionDisabled)
+
+                                                                {
+                                                                                <li><a class="dropdown-item text-danger" href="#"
+                                                                                        data-action="file-delete" data-id="@f.Id">Delete</a>
+                                                                                </li>
+                                                                }
+                                                                    </ul>
+                                                                </div>
+                                                            </td>
+                                                        </tr>
+                                            }
+
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="tab-issues" role="tabpanel">
+                            <div class="container ps-3 pe-3">
+                                <div id="issues-grid"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @await Html.PartialAsync("MappingPartial/_CanvasActivity", Model)
+    @await Html.PartialAsync("MappingPartial/_CanvasBasicInformation", Model)
+</div>
+
+@section Scripts {
+        <script>
+            const TAG_NO = "@Model.Item.TagNumber";
+            const EQUIPMENT_ID = "@Model.Item.Id";
+            const CURRENT_ROLE_ID = @Model.CurrentUser.Role;
+        </script>
+        <script src="~/vendor/sortable/sortable.min.js"></script>
+        <script src="~/vendor/gridjs/gridjs.umd.js"></script>
+        <script src="~/js/pages/equipment.js" asp-append-version="true"></script>
+}
+
+<div class="modal fade" id="uploadModal">
+    <div class="modal-dialog modal-md">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Upload Images</h5>
+            </div>
+            <form method="post" enctype="multipart/form-data" asp-page-handler="UploadImages" id="uploadForm">
+                <input type="hidden" name="id" value="@Model.Item?.Id" />
+                <div class="modal-body">
+                    <div id="uploadDropzone" class="dropzone-box">
+                        <p class="mb-1">Drag images here</p>
+                        <small class="text-muted">or click to upload</small>
+                        <input type="file" name="ImageFiles" id="imageUploadInput" accept="image/*" multiple hidden />
+                    </div>
+                    <div class="text-muted fs-12 mt-2">Image max 5MB</div>
+                    <div id="imageUploadList" class="mt-3"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-success">Upload</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <style>
+        .dropzone-box {
+            border: 2px dashed #6c757d;
+            padding: 30px;
+            text-align: center;
+            border-radius: 8px;
+            background: #fafafa;
+            cursor: pointer;
+        }
+    </style>
+</div>
+<div class="modal fade" id="renameModal">
+    <div class="modal-dialog modal-sm">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Rename Image</h5>
+            </div>
+            <form method="post" asp-page-handler="RenameImage" id="renameForm">
+                <input type="hidden" name="id" value="@Model.Item?.Id" />
+                <input type="hidden" name="imageId" value="" />
+                <div class="modal-body">
+                    <label class="form-label">Name</label>
+                    <input type="text" name="name" class="form-control" required maxlength="255" />
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-success">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<form id="thumbnailForm" method="post" asp-page-handler="SetThumbnail" class="d-none">
+    <input type="hidden" name="id" value="@Model.Item?.Id" />
+    <input type="hidden" name="imageId" value="" />
+    <!-- Anti-forgery token will be included automatically -->
+</form>
+<form id="deleteForm" method="post" asp-page-handler="DeleteImage" class="d-none">
+    <input type="hidden" name="id" value="@Model.Item?.Id" />
+    <input type="hidden" name="imageId" value="" />
+</form>
+<div class="modal fade" id="uploadFileModal">
+    <div class="modal-dialog modal-md">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Upload Files</h5>
+            </div>
+            <form method="post" enctype="multipart/form-data" asp-page-handler="UploadFiles" id="uploadFileForm">
+                <input type="hidden" name="id" value="@Model.Item?.Id" />
+                <div class="modal-body">
+                    <div id="fileDropzone" class="dropzone-box">
+                        <p class="mb-1">Drag files here</p>
+                        <small class="text-muted">or click to upload</small>
+                        <input type="file" name="FilesToUpload" id="fileUploadInput" multiple hidden
+                            accept=".xls,.xlsx,.csv,.docx,.pdf" />
+                    </div>
+                    <div class="d-flex justify-content-between align-items-start mt-2">
+                        <div class="text-muted fs-12">Supported formats: XLS, XLSX, CSV, DOCX, PDF</div>
+                        <div class="text-muted fs-12 text-end">
+                            <span>Maximum Size: 15 MB as reference document</span>
+                            <span class="d-block">& 10 MB as plot plan</span>
+                        </div>
+                    </div>
+                    <div id="filePreviewList" class="mt-3"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-success">Upload</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="renameFileModal">
+    <div class="modal-dialog modal-sm">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Rename File</h5>
+            </div>
+            <form method="post" asp-page-handler="RenameFile" id="renameFileForm">
+                <input type="hidden" name="id" value="@Model.Item?.Id" />
+                <input type="hidden" name="fileId" value="" />
+                <div class="modal-body">
+                    <label class="form-label">Name</label>
+                    <input type="text" name="name" class="form-control" required maxlength="255" />
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-success">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<form id="deleteFileForm" method="post" asp-page-handler="DeleteFile" class="d-none">
+    <input type="hidden" name="id" value="@Model.Item?.Id" />
+    <input type="hidden" name="fileId" value="" />
+</form>
+<div class="modal fade" id="installationModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Add Installation</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label class="form-label">Name</label>
+                    <input type="text" class="form-control" id="installNameInput" />
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" id="installSaveBtn">Save</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="installationEditModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Edit Installation</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label class="form-label">Name</label>
+                    <input type="text" class="form-control" id="installEditNameInput" />
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" id="installEditSaveBtn">Save</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="fileModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content p-0">
+
+            <div class="modal-header-custom px-3">
+                <div class="file-name" id="modalTitle">Filename</div>
+                <button type="button" class="btn btn-sm btn-close" aria-label="Close" id="btnCloseModal"></button>
+            </div>
+
+            <div class="modal-body">
+                <div id="loader" class="spinner-border text-light" role="status" style="display:none;">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <img id="modalImage" src="" alt="" class="d-none" />
+                <iframe id="modalPDF" src="" class="d-none"></iframe>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@await Html.PartialAsync("MappingPartial/_ModalInformation", Model)
